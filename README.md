@@ -21,7 +21,7 @@ Then just ask, in any language:
 - "Should I continue this startup idea?"
 - "Loyihamni tekshirib ber: ..." / "Проверь мой проект: ..."
 
-See a real output: [examples/sample-report-ru.md](examples/sample-report-ru.md) (Russian input, Russian report).
+See real outputs: [English](examples/sample-report-en.md) and [Russian](examples/sample-report-ru.md) (same skill, the report follows your language).
 
 ## Install manually (Claude.ai or other)
 
