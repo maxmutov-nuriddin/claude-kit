@@ -66,7 +66,15 @@ Claude Code shows plugin skills with a namespace (`project-audit:project-audit`)
 
 Zip the folder `plugins/project-audit/skills/project-audit` and upload it as a custom skill in your Claude settings.
 
-### Other agents
+### Let your AI agent install it
+
+Paste this into any agent that can run shell commands and write files:
+
+> Install the Agent Skill from https://github.com/maxmutov-nuriddin/claude-kit by following INSTALL.md in that repository.
+
+Chat-only assistants cannot write to your computer; use the manual steps below.
+
+### Other agents (manual)
 
 Skills in this repo follow the open Agent Skills format: a folder with a `SKILL.md` file plus optional `references/`. For any compatible agent, copy `plugins/project-audit/skills/project-audit` into that agent's skills directory (see its documentation for the exact location).
 
@@ -121,8 +129,9 @@ The report is written in the language you write in (Uzbek, English, Russian, and
 
 ### Example outputs
 
-- [English](examples/sample-report-en.md)
-- [Russian](examples/sample-report-ru.md)
+- [Idea stage, English](examples/sample-report-en.md)
+- [Idea stage, Russian](examples/sample-report-ru.md)
+- [Finished product, English](examples/sample-report-finished-en.md)
 
 ### Why it is different
 
