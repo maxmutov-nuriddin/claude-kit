@@ -29,14 +29,16 @@ More skills will be added over time. See [Adding a skill](#adding-a-skill).
 
 ## Install
 
-### Claude Code (recommended)
+### Claude Code: clean `/project-audit` command (recommended)
 
-```
-/plugin marketplace add maxmutov-nuriddin/claude-kit
-/plugin install project-audit@claude-kit
+```bash
+git clone --depth 1 https://github.com/maxmutov-nuriddin/claude-kit /tmp/claude-kit \
+  && mkdir -p ~/.claude/skills \
+  && cp -R /tmp/claude-kit/plugins/project-audit/skills/project-audit ~/.claude/skills/ \
+  && rm -rf /tmp/claude-kit
 ```
 
-Then run it:
+Restart Claude Code, then run:
 
 ```
 /project-audit I have an idea: a Telegram bot that reminds freelancers to invoice clients.
@@ -48,6 +50,17 @@ or just describe what you need in any language, and Claude will pick the skill a
 - "I have a startup idea, is it worth building?"
 - "I finished my app. Review it before I launch."
 - "Should I continue this project or stop?"
+
+To update, run the same command again.
+
+### Claude Code: plugin marketplace (auto-updates)
+
+```
+/plugin marketplace add maxmutov-nuriddin/claude-kit
+/plugin install project-audit@claude-kit
+```
+
+Claude Code shows plugin skills with a namespace (`project-audit:project-audit`). Typing `/project-audit` still works.
 
 ### Claude.ai
 
@@ -73,7 +86,7 @@ The Agent Skills format was created by Anthropic and released as an open standar
 | **Data and enterprise** | [Databricks Genie Code](https://databricks.com/), [Snowflake Cortex Code](https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code), [Pulumi Neo](https://www.pulumi.com/product/neo/) |
 | **More** | [Firebender](https://firebender.com/), [Mux](https://mux.coder.com/), [Piebald](https://piebald.ai), [Laravel Boost](https://github.com/laravel/boost), [Workshop](https://workshop.ai/), [Superconductor](https://superconductor.com/), [Deep Code](https://deepcode.vegamo.cn/en), and others |
 
-> **Note:** the one-line `/plugin` install is specific to Claude Code, and it is the only setup tested for this repo. On other agents, copy the skill folder manually. The full, current list of supported agents is in the [Client Showcase](https://agentskills.io/clients).
+> **Note:** the install commands above are tested on Claude Code only. On other agents, copy the skill folder manually. The full, current list of supported agents is in the [Client Showcase](https://agentskills.io/clients).
 
 ## project-audit
 
