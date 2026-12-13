@@ -4,8 +4,8 @@
   "metadata": { "description": "A growing kit of practical skills for Claude." },
   "plugins": [
     {
-      "name": "ten-whys",
-      "source": "./plugins/ten-whys",
+      "name": "project-audit",
+      "source": "./plugins/project-audit",
       "description": "Skeptical 10-WHY audit of any project or idea with a decisive verdict. Reports in your language."
     }
   ]

@@ -1,6 +1,20 @@
 ---
-name: ten-whys
-description: Independent, skeptical audit of a project, startup, product or business idea. Generates 10 project-specific WHY questions, answers them with evidence, scores project health, and ends with one decisive verdict (CONTINUE / CHANGE DIRECTION / PROCEED WITH CONDITIONS / STOP). Use when the user asks to audit, evaluate, sanity-check or "reality-check" their project or idea, asks whether to continue, pivot or stop, or wants honest feedback on viability. Report is written in the user's own language.
+name: project-audit
+description: Independent, skeptical audit of a project, startup, product, or business idea at ANY stage: a raw idea, a project in progress, or a finished product. Uses the 10-WHY method - generates 10 project-specific WHY questions, answers them with evidence, scores project health, and ends with one decisive verdict (CONTINUE / CHANGE DIRECTION / PROCEED WITH CONDITIONS / STOP). Use when the user types /project-audit, says they have an idea, asks to audit, evaluate, review or reality-check a project, asks whether to continue, pivot, launch or stop, or wants honest feedback on viability or on a finished result. Report is written in the user's own language.
+---
+
+## STAGE DETECTION
+
+Before auditing, identify the stage from what the user provided, and state it in one line at the top of the report. Do not ask unless it is impossible to tell.
+
+| Stage | What to emphasize |
+|---|---|
+| **Idea** (nothing built yet) | Problem reality, who the customer is, existing alternatives, cheapest way to test demand before building, founder fit. Do not penalize the absence of users or revenue; penalize the absence of a plan to get evidence. |
+| **In progress** (partly built or early users) | Evidence of demand so far, whether the current build matches the problem, burn of time and money, what to cut or finish first. |
+| **Finished / launched** (a result exists) | Does the result achieve its original goal? Real usage, retention, revenue vs. cost, quality and completeness, launch or distribution readiness, what to fix before spending more. Review any provided links, code, screenshots, or metrics as evidence. |
+
+If the user invoked `/project-audit` with no description, ask for a short description of the project and its stage, then proceed.
+
 ---
 
 ## LANGUAGE (READ FIRST)
