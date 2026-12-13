@@ -31,6 +31,10 @@ Zip the folder `plugins/ten-whys/skills/ten-whys` and upload it as a skill, or c
 
 Most AI feedback is encouraging by default. This skill is the opposite: it must answer every question directly (no "it depends" or "validate first"), separates FACT / ANALYSIS / ASSUMPTION / UNKNOWN, refuses to invent data, and has to pick exactly one verdict.
 
+## Author
+
+[Nuriddin Maxmutov](https://github.com/maxmutov-nuriddin) ([mvnuriddin.uz](https://mvnuriddin.uz)). MIT license.
+
 ## Adding more skills
 
 Each new skill lives in `plugins/<name>/` and is listed in `.claude-plugin/marketplace.json`.
@@ -47,4 +51,4 @@ O'rnatish:
 /plugin install ten-whys@claude-kit
 ```
 
-Muallif: Nuriddin Maxmutov. MIT litsenziya.
+Muallif: [Nuriddin Maxmutov](https://github.com/maxmutov-nuriddin). MIT litsenziya.
