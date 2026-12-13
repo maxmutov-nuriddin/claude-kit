@@ -14,15 +14,13 @@ A growing kit of practical, open-source skills for AI coding agents. Each skill 
       <th width="170">Skill</th>
       <th width="190">Command</th>
       <th>What it does</th>
-      <th width="220">Use it when</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><a href="plugins/project-audit"><b>project-audit</b></a></td>
       <td><code>/project-audit</code></td>
-      <td>Skeptical, evidence-led audit of a project or idea using the 10-WHY method. Writes 10 project-specific WHY questions, answers them with evidence, scores project health, and ends with one decisive verdict: <b>CONTINUE</b>, <b>CHANGE DIRECTION</b>, <b>PROCEED WITH CONDITIONS</b> or <b>STOP</b>. The report is written in your language.</td>
-      <td>You have an idea, a work in progress, or a finished product and want an honest second opinion before spending more time or money.</td>
+      <td>Honest 10-WHY audit of any idea, project, or finished product. Ends with one verdict: CONTINUE, CHANGE DIRECTION, PROCEED WITH CONDITIONS, or STOP. Replies in your language.</td>
     </tr>
   </tbody>
 </table>
