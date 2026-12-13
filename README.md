@@ -11,8 +11,8 @@ A growing kit of practical, open-source skills for AI coding agents. Each skill 
 <table>
   <thead>
     <tr>
-      <th width="190">Skill</th>
-      <th width="140">Command</th>
+      <th width="170">Skill</th>
+      <th width="190">Command</th>
       <th>What it does</th>
       <th width="220">Use it when</th>
     </tr>
