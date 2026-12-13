@@ -112,7 +112,8 @@ Write the final report in this order (translate the headings into the report lan
 9. **Final decision** — exactly one of CONTINUE / CHANGE DIRECTION / PROCEED WITH CONDITIONS / STOP.
 10. **YES / NO reality check** — all ten direct answers.
 11. **Action plan** — actions based on the decision.
-12. **Final verdict** — concise and unambiguous.
+12. **Today's move** — see the required block below.
+13. **Final verdict** — concise and unambiguous.
 
 ### The final section MUST end with this exact structure
 
@@ -128,6 +129,18 @@ Write the final report in this order (translate the headings into the report lan
 - **ONE-SENTENCE VERDICT:** One blunt, clear sentence stating what should happen next.
 
 The final verdict must not contradict the detailed analysis. If the evidence is weak, do not disguise that weakness with optimistic language.
+
+
+### Required block: TODAY'S MOVE
+
+Place it right after the action plan. A report that cannot be acted on today has failed. It must contain exactly:
+
+- **Today (under 2 hours):** ONE concrete task the user can start immediately, named specifically (who to contact, what to publish, what to measure), never "do more research" or "improve marketing".
+- **Next 7 days:** at most 3 dated steps.
+- **Proof metric:** one number the user can measure themselves, with a threshold and a date (for example: "5 paying users by 2027-02-01").
+- **If the number is missed:** the single decision that follows (stop, change direction, or reduce scope).
+
+Base every item on the evidence in the report. If the project cannot be acted on because key facts are UNKNOWN, the task for today is to collect those specific facts, and the report must say which ones.
 
 ---
 
