@@ -1,42 +1,152 @@
 # claude-kit
 
-A growing kit of practical skills for [Claude](https://claude.com/claude-code). Each skill is a separate plugin: install only what you need.
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-blue.svg)](https://agentskills.io)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-orange.svg)](https://claude.com/claude-code)
+
+A growing kit of practical, open-source skills for AI coding agents. Each skill is a standalone plugin built on the open [Agent Skills](https://agentskills.io) format: install only what you need.
 
 ## Skills
 
-### [project-audit](plugins/project-audit)
+<table>
+  <thead>
+    <tr>
+      <th width="190">Skill</th>
+      <th width="140">Command</th>
+      <th>What it does</th>
+      <th width="220">Use it when</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="plugins/project-audit"><b>project-audit</b></a></td>
+      <td><code>/project-audit</code></td>
+      <td>Skeptical, evidence-led audit of a project or idea using the 10-WHY method. Writes 10 project-specific WHY questions, answers them with evidence, scores project health, and ends with one decisive verdict: <b>CONTINUE</b>, <b>CHANGE DIRECTION</b>, <b>PROCEED WITH CONDITIONS</b> or <b>STOP</b>. The report is written in your language.</td>
+      <td>You have an idea, a work in progress, or a finished product and want an honest second opinion before spending more time or money.</td>
+    </tr>
+  </tbody>
+</table>
 
-Skeptical, evidence-led audit of any project or idea at any stage (raw idea, work in progress, or finished product), using the 10-WHY method. Generates 10 project-specific WHY questions, answers them, scores project health, and ends with one decisive verdict: **CONTINUE / CHANGE DIRECTION / PROCEED WITH CONDITIONS / STOP**. The report comes out **in your language**.
+More skills will be added over time. See [Adding a skill](#adding-a-skill).
 
-## Install (Claude Code)
+## Install
+
+### Claude Code (recommended)
 
 ```
 /plugin marketplace add maxmutov-nuriddin/claude-kit
 /plugin install project-audit@claude-kit
 ```
 
-Run it with `/project-audit` (or `/project-audit:project-audit`), or just ask in any language:
+Then run it:
+
+```
+/project-audit I have an idea: a Telegram bot that reminds freelancers to invoice clients.
+```
+
+or just describe what you need in any language, and Claude will pick the skill automatically:
 
 - "Audit my project: ..."
 - "I have a startup idea, is it worth building?"
 - "I finished my app. Review it before I launch."
-- "Should I continue this project?"
-- "Loyihamni tekshirib ber: ..." / "Проверь мой проект: ..."
+- "Should I continue this project or stop?"
 
-See real outputs: [English](examples/sample-report-en.md) and [Russian](examples/sample-report-ru.md) (same skill, the report follows your language).
+### Claude.ai
 
-## Install manually (Claude.ai or other)
+Zip the folder `plugins/project-audit/skills/project-audit` and upload it as a custom skill in your Claude settings.
 
-Zip the folder `plugins/project-audit/skills/project-audit` and upload it as a skill, or copy it to `~/.claude/skills/project-audit/`.
+### Other agents
 
-## Why project-audit?
+Skills in this repo follow the open Agent Skills format: a folder with a `SKILL.md` file plus optional `references/`. For any compatible agent, copy `plugins/project-audit/skills/project-audit` into that agent's skills directory (see its documentation for the exact location).
 
-Most AI feedback is encouraging by default. This skill is the opposite: it must answer every question directly (no "it depends" or "validate first"), separates FACT / ANALYSIS / ASSUMPTION / UNKNOWN, refuses to invent data, and has to pick exactly one verdict.
+## Compatible agents
+
+The Agent Skills format was created by Anthropic and released as an open standard. The agents below are listed as supporting it in the [official Client Showcase](https://agentskills.io/clients).
+
+| Category | Agents |
+|---|---|
+| **Anthropic** | [Claude Code](https://claude.ai/code), [Claude](https://claude.ai/) |
+| **OpenAI** | [ChatGPT & Codex](https://chatgpt.com/codex/) |
+| **Google** | [Gemini CLI](https://geminicli.com), [Google AI Edge Gallery](https://github.com/google-ai-edge/gallery) |
+| **GitHub / Microsoft** | [GitHub Copilot](https://github.com/), [VS Code](https://code.visualstudio.com/) |
+| **IDEs and editors** | [Cursor](https://cursor.com/), [Junie (JetBrains)](https://junie.jetbrains.com/), [Kiro](https://kiro.dev/), [TRAE](https://trae.ai/), [Roo Code](https://roocode.com), [Tabnine](https://www.tabnine.com/), [Qodo](https://www.qodo.ai/) |
+| **CLI and terminal agents** | [OpenCode](https://opencode.ai/), [Goose](https://block.github.io/goose/), [Amp](https://ampcode.com/), [Mistral AI Vibe](https://github.com/mistralai/mistral-vibe), [Autohand Code CLI](https://autohand.ai/), [Command Code](https://commandcode.ai/), [VT Code](https://github.com/vinhnx/vtcode), [Factory](https://factory.ai/) |
+| **Agent platforms** | [OpenHands](https://openhands.dev/), [Letta](https://www.letta.com/), [Hermes Agent](https://hermes-agent.nousresearch.com/), [OpenClaw](https://openclaw.ai/), [fast-agent](https://fast-agent.ai/), [Spring AI](https://docs.spring.io/spring-ai/reference), [Ona](https://ona.com), [Emdash](https://emdash.sh) |
+| **Data and enterprise** | [Databricks Genie Code](https://databricks.com/), [Snowflake Cortex Code](https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code), [Pulumi Neo](https://www.pulumi.com/product/neo/) |
+| **More** | [Firebender](https://firebender.com/), [Mux](https://mux.coder.com/), [Piebald](https://piebald.ai), [Laravel Boost](https://github.com/laravel/boost), [Workshop](https://workshop.ai/), [Superconductor](https://superconductor.com/), [Deep Code](https://deepcode.vegamo.cn/en), and others |
+
+> **Note:** the one-line `/plugin` install is specific to Claude Code, and it is the only setup tested for this repo. On other agents, copy the skill folder manually. The full, current list of supported agents is in the [Client Showcase](https://agentskills.io/clients).
+
+## project-audit
+
+### How it works
+
+1. **Detects the stage**: raw idea, in progress, or finished product, and adjusts what it checks.
+2. **Writes 10 WHY questions** specific to your project (never a generic checklist), each covering a different risk.
+3. **Answers every question directly**, with reasoning, evidence, risk, and a confidence percentage. "It depends" and "validate first" are not allowed.
+4. **Separates evidence**: every claim is labeled FACT, ANALYSIS, ASSUMPTION, or UNKNOWN. It never invents users, revenue, or market data.
+5. **Researches** competitors and market facts when web search is available, and cites sources.
+6. **Delivers one verdict** from a fixed set of four, with a reality check and a concrete action plan.
+
+### What you get
+
+| Section | Contents |
+|---|---|
+| Project summary | What it is, who it is for, what stage it is at |
+| Methodology | What was reviewed and what remains unverified |
+| 10-WHY table | Question, direct answer, evidence, risk, confidence |
+| Health scores | Scored dimensions, each justified |
+| Top problems | Ranked, with the fix for each |
+| Competitors | Real alternatives, including doing nothing |
+| Business reality | Who pays, how much, and what it costs to reach them |
+| Opportunity cost | Is this the best use of your time and money? |
+| Final decision | `CONTINUE` / `CHANGE DIRECTION` / `PROCEED WITH CONDITIONS` / `STOP` |
+| Reality check | 10 YES/NO questions with short reasons |
+| Action plan | Specific next steps based on the decision |
+
+### Language
+
+The report is written in the language you write in (Uzbek, English, Russian, and so on). Decision labels and the evidence tags stay in English, with a translation on first use, so reports remain comparable across languages.
+
+### Example outputs
+
+- [English](examples/sample-report-en.md)
+- [Russian](examples/sample-report-ru.md)
+
+### Why it is different
+
+Most AI feedback is encouraging by default. This skill is built to be the opposite: it must commit to answers, refuse to hide behind missing data, and choose exactly one verdict. If the evidence is weak, the report says so plainly.
+
+## Repository structure
+
+```
+claude-kit/
+├── .claude-plugin/marketplace.json   # Marketplace listing for all skills
+├── plugins/
+│   └── project-audit/
+│       ├── .claude-plugin/plugin.json
+│       └── skills/project-audit/
+│           ├── SKILL.md              # Core instructions
+│           └── references/           # Analysis and decision rules
+├── examples/                         # Sample reports
+├── LICENSE
+└── README.md
+```
+
+## Adding a skill
+
+1. Create `plugins/<skill-name>/` with a `.claude-plugin/plugin.json` and `skills/<skill-name>/SKILL.md`.
+2. Add it to the `plugins` array in `.claude-plugin/marketplace.json`.
+3. Add a row to the Skills table above.
+
+## Contributing
+
+Issues and pull requests are welcome. For a new skill or a major change, please open an issue first to discuss it.
 
 ## Author
 
-[Nuriddin Maxmutov](https://github.com/maxmutov-nuriddin) ([mvnuriddin.uz](https://mvnuriddin.uz)). MIT license.
+Built by [Nuriddin Maxmutov](https://github.com/maxmutov-nuriddin), Full-Stack Developer based in Tashkent. Website: [mvnuriddin.uz](https://mvnuriddin.uz).
 
-## Adding more skills
+## License
 
-Each new skill lives in `plugins/<name>/` and is listed in `.claude-plugin/marketplace.json`.
+[MIT](LICENSE)
