@@ -1,0 +1,8 @@
+{
+  "name": "ten-whys",
+  "version": "1.0.0",
+  "description": "Skeptical 10-WHY audit of any project or idea with a decisive verdict. Reports in your language.",
+  "author": { "name": "Nuriddin Maxmutov" },
+  "license": "MIT",
+  "keywords": ["audit", "startup", "project-review", "decision"]
+}
