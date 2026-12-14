@@ -25,4 +25,4 @@ Install the skill(s) the user asked for. If they did not name one, install both.
 
 - Copy the whole folder, including `references/`.
 - Do not modify any other files in the user's skills directory.
-- If you cannot write to a skills directory (for example, you are a chat-only assistant), tell the user to download the repository and upload the skill folder manually.
+- If you cannot write to a skills directory (for example, you are a chat-only assistant), tell the user to install it from a terminal with the command in README.md.

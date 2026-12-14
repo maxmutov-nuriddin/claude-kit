@@ -85,10 +85,6 @@ To update, run the same command again.
 
 Plugin skills carry a namespace (`legal-check:legal-check`). For the short `/legal-check` command, use the copy install above.
 
-### Claude.ai
-
-Zip the folder `plugins/<skill>/skills/<skill>` (for example `plugins/legal-check/skills/legal-check`) and upload it as a custom skill in your Claude settings.
-
 ### Let your AI agent install it
 
 Paste this into any agent that can run shell commands and write files:
