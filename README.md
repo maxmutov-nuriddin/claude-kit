@@ -119,65 +119,61 @@ The Agent Skills format was created by Anthropic and released as an open standar
 
 > **Note:** the install commands above are tested on Claude Code only. On other agents, copy the skill folder manually. The full, current list of supported agents is in the [Client Showcase](https://agentskills.io/clients).
 
+## Language
+
+Every skill writes its report in the language you write in (Uzbek, English, Russian, and so on). Labels such as verdicts and evidence tags stay in English with a translation on first use, so reports stay comparable across languages.
+
 ## project-audit
 
-### How it works
+*Is this idea or project worth my time?*
 
-1. **Detects the stage**: raw idea, in progress, or finished product, and adjusts what it checks.
-2. **Writes 10 WHY questions** specific to your project (never a generic checklist), each covering a different risk.
-3. **Answers every question directly**, with reasoning, evidence, risk, and a confidence percentage. "It depends" and "validate first" are not allowed.
-4. **Separates evidence**: every claim is labeled FACT, ANALYSIS, ASSUMPTION, or UNKNOWN. It never invents users, revenue, or market data.
-5. **Researches** competitors and market facts when web search is available, and cites sources.
-6. **Delivers one verdict** from a fixed set of four, with a reality check and a concrete action plan.
+**How it works**
 
-### What you get
+1. Detects the stage (raw idea, in progress, finished product) and adjusts what it checks.
+2. Writes 10 WHY questions specific to your project, never a generic checklist.
+3. Answers each one directly with evidence, risk and confidence. "It depends" is not allowed.
+4. Labels every claim FACT, ANALYSIS, ASSUMPTION or UNKNOWN. It never invents users, revenue or market data.
+5. Researches competitors when web search is available, then delivers one verdict.
 
-| Section | Contents |
+**What you get**
+
+| Part | Contents |
 |---|---|
-| Project summary | What it is, who it is for, what stage it is at |
-| Methodology | What was reviewed and what remains unverified |
 | 10-WHY table | Question, direct answer, evidence, risk, confidence |
-| Health scores | Scored dimensions, each justified |
-| Top problems | Ranked, with the fix for each |
-| Competitors | Real alternatives, including doing nothing |
-| Business reality | Who pays, how much, and what it costs to reach them |
-| Opportunity cost | Is this the best use of your time and money? |
+| Health scores and top problems | Scored dimensions, ranked fixes |
+| Business reality | Competitors, who pays, cost to reach them, opportunity cost |
 | Final decision | `CONTINUE` / `CHANGE DIRECTION` / `PROCEED WITH CONDITIONS` / `STOP` |
-| Reality check | 10 YES/NO questions with short reasons |
-| Action plan | Specific next steps based on the decision |
+| Action plan | Specific next steps, plus a 10-question YES/NO reality check |
 
-### Language
+**Try it:** `/project-audit I have an idea: a Telegram bot that reminds freelancers to invoice clients.`
+Examples: [idea, English](examples/sample-report-en.md), [idea, Russian](examples/sample-report-ru.md), [finished product](examples/sample-report-finished-en.md).
 
-The report is written in the language you write in (Uzbek, English, Russian, and so on). Decision labels and the evidence tags stay in English, with a translation on first use, so reports remain comparable across languages.
-
-### Example outputs
-
-- [Idea stage, English](examples/sample-report-en.md)
-- [Idea stage, Russian](examples/sample-report-ru.md)
-- [Finished product, English](examples/sample-report-finished-en.md)
-
-### Why it is different
-
-Most AI feedback is encouraging by default. This skill is built to be the opposite: it must commit to answers, refuse to hide behind missing data, and choose exactly one verdict. If the evidence is weak, the report says so plainly.
+**Why it is different:** most AI feedback is encouraging by default. This one must commit to answers, refuse to hide behind missing data, and choose exactly one verdict.
 
 ## legal-check
 
-### How it works
+*Is my website safe to launch?*
 
-1. **Learns the project first**: reads forms, routes, scripts, policies and styles, and states what it could and could not reach. It never judges a whole project from one page.
-2. **Picks what applies**: a site with no forms and no trackers does not get a consent banner demand. Skipped checks are listed as `N/A` with the reason.
-3. **Runs a numbered master list** of 60 checks (A1 to G10) across consent, privacy policy, cookies and trackers, terms and seller details, licenses, reviews and claims, plus other risks. Every check gets one row: `HAS`, `MISSING`, `PARTIAL`, `N/A` or `NOT SEEN`, with evidence (`file:line` or URL) and the exact fix.
-4. **Compares documents to code**: a policy that names services the code does not use, or leaves out ones it does, is reported.
-5. **Ends with one verdict**: `READY`, `READY WITH FIXES` or `NOT READY`, the first 3 fixes, and a count such as "60 checks: 16 HAS, 7 MISSING, 18 PARTIAL...".
+**How it works**
 
-It is read-only: it does not change code, submit forms or send payments, and it never prints secrets. It is a technical audit, not legal advice.
+1. Learns the project first: forms, routes, scripts, policies, styles. It states what it could and could not reach and never judges a site from one page.
+2. Picks what applies. A site with no forms and no trackers gets no consent-banner demand; skipped checks are listed as `N/A` with the reason.
+3. Runs a numbered master list of 60 checks (A1 to G10). Every check gets its own row and one result: `HAS`, `MISSING`, `PARTIAL`, `N/A` or `NOT SEEN`, with evidence (`file:line` or URL) and the exact fix.
+4. Compares documents to code: a policy that names services the code does not use, or omits ones it does, is reported.
+5. Delivers one verdict. It is read-only, never prints secrets, and is a technical audit, not legal advice.
 
-### Try it
+**What you get**
 
-```
-/legal-check https://your-site.com
-/legal-check (inside a project folder, it reads the code)
-```
+| Part | Contents |
+|---|---|
+| Full checklist | 60 rows in 7 groups: consent, privacy policy, cookies, terms and seller details, licenses, reviews and claims, other risks |
+| Tally | "60 checks: 16 HAS, 7 MISSING, 18 PARTIAL..." with every MISSING and PARTIAL ID listed |
+| Findings and fix plan | Problem, evidence, why it matters, fix, how to confirm, ordered now / next / later |
+| Final decision | `READY` / `READY WITH FIXES` / `NOT READY`, the first 3 fixes, a YES/NO on launching |
+
+**Try it:** `/legal-check https://your-site.com` (or run `/legal-check` inside a project folder to read its code).
+
+**Why it is different:** it is not a generic compliance checklist. It decides which checks apply to your project, tests documents against real code, and answers every check with a clear call instead of "consult a lawyer".
 
 ## Repository structure
 
