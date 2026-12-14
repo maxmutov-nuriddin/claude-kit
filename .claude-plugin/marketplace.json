@@ -16,6 +16,11 @@
       "name": "legal-check",
       "source": "./plugins/legal-check",
       "description": "Numbered 60-check legal and trust audit of a website: consent, privacy, cookies, terms, licenses, reviews. HAS/MISSING per check, one verdict. Reports in your language."
+    },
+    {
+      "name": "repo-doctor",
+      "source": "./plugins/repo-doctor",
+      "description": "Read-only health scan of a JS/TS project: env, MongoDB/Mongoose, dead code, dependencies, frontend-backend contract. 50 numbered checks, one verdict. Reports in your language."
     }
   ]
 }

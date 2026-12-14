@@ -6,14 +6,15 @@
 
 A growing kit of practical, open-source skills for AI coding agents. Each skill is a standalone plugin built on the open [Agent Skills](https://agentskills.io) format: install only what you need.
 
-**Two free skills, two questions every builder faces.**
+**Three free skills, three questions every builder faces.**
 
 - **Is this idea or project worth my time?** `project-audit` audits an idea, a project in progress, or a finished product with 10 skeptical WHY questions, then gives one decisive verdict. No flattery: it checks evidence, market demand, risks, and the next concrete step.
 - **Is my website safe to launch?** `legal-check` runs a numbered 60-check list on a site or web product (consent, privacy policy, cookies, terms and seller details, licenses, reviews), marks every check HAS or MISSING with evidence, and gives one verdict plus the first 3 fixes.
+- **Is my code clean and ready to deploy?** `repo-doctor` scans a JS/TS project with 50 numbered checks (env and config, MongoDB/Mongoose, dead code, dependencies, frontend-backend contract, leftovers), shows `file:line` evidence, and gives one verdict plus the first 3 fixes.
 
-Both work in Claude Code and in other AI coding agents that read the Agent Skills format, and both reply in your language.
+All three work in Claude Code and in other AI coding agents that read the Agent Skills format, and all reply in your language.
 
-Keywords: legal check, website compliance audit, privacy policy check, cookie consent check, GDPR website audit, project audit, startup idea validation, idea validation with AI, Claude Code skill, Claude skills, Agent Skills, SKILL.md, product audit, 10 WHY method, go/no-go decision, indie hacker, side project.
+Keywords: repo doctor, code health check, dead code finder, .env audit, Mongoose audit, unused dependencies, legal check, website compliance audit, privacy policy check, cookie consent check, GDPR website audit, project audit, startup idea validation, idea validation with AI, Claude Code skill, Claude skills, Agent Skills, SKILL.md, product audit, 10 WHY method, go/no-go decision, indie hacker, side project.
 
 ## Skills
 
@@ -36,6 +37,11 @@ Keywords: legal check, website compliance audit, privacy policy check, cookie co
       <td><code>/legal-check</code></td>
       <td>Evidence-based legal and trust checklist for a website or web product: consent, privacy policy, cookies, terms and seller details, licenses, reviews. 60 numbered checks, each marked HAS / MISSING / PARTIAL / N/A, then one verdict: READY, READY WITH FIXES, or NOT READY. Replies in your language. Technical audit, not legal advice.</td>
     </tr>
+    <tr>
+      <td><a href="plugins/repo-doctor"><b>repo-doctor</b></a></td>
+      <td><code>/repo-doctor</code></td>
+      <td>Read-only health scan of a JS/TS project: env and config, MongoDB/Mongoose, dead code, dependencies, frontend-backend contract, runtime leftovers. 50 numbered checks with <code>file:line</code> evidence, then one verdict: HEALTHY, NEEDS CLEANUP, or AT RISK. Replies in your language.</td>
+    </tr>
   </tbody>
 </table>
 
@@ -43,26 +49,28 @@ More skills will be added over time. See [Adding a skill](#adding-a-skill).
 
 ## Install
 
-### Claude Code: clean `/project-audit` and `/legal-check` commands (recommended)
+### Claude Code: clean slash commands (recommended)
 
-Install one skill, or both, with one command:
+Install one skill, or all of them, with one command:
 
 ```bash
 git clone --depth 1 https://github.com/maxmutov-nuriddin/claude-kit /tmp/claude-kit \
   && mkdir -p ~/.claude/skills \
   && cp -R /tmp/claude-kit/plugins/project-audit/skills/project-audit \
            /tmp/claude-kit/plugins/legal-check/skills/legal-check \
+           /tmp/claude-kit/plugins/repo-doctor/skills/repo-doctor \
            ~/.claude/skills/ \
   && rm -rf /tmp/claude-kit
 ```
 
-(Only want one? Keep just that folder in the `cp` line.)
+(Only want some? Keep just those folders in the `cp` line.)
 
 Restart Claude Code, then run:
 
 ```
 /project-audit I have an idea: a Telegram bot that reminds freelancers to invoice clients.
 /legal-check https://your-site.com
+/repo-doctor
 ```
 
 or just describe what you need in any language, and Claude will pick the skill automatically:
@@ -72,6 +80,8 @@ or just describe what you need in any language, and Claude will pick the skill a
 - "I finished my app. Review it before I launch."
 - "Is my website legal to launch? Check privacy, cookies and consent."
 - "What does my site miss: privacy policy, offer, licenses?"
+- "Scan my project for problems. What is unused? Is my .env.example complete?"
+- "Why does it work locally but not on Render?"
 
 To update, run the same command again.
 
@@ -81,9 +91,10 @@ To update, run the same command again.
 /plugin marketplace add maxmutov-nuriddin/claude-kit
 /plugin install project-audit@claude-kit
 /plugin install legal-check@claude-kit
+/plugin install repo-doctor@claude-kit
 ```
 
-Plugin skills carry a namespace (`legal-check:legal-check`). For the short `/legal-check` command, use the copy install above.
+Plugin skills carry a namespace (`repo-doctor:repo-doctor`). For short commands like `/repo-doctor`, use the copy install above.
 
 ### Let your AI agent install it
 
@@ -171,6 +182,32 @@ Examples: [idea, English](examples/sample-report-en.md), [idea, Russian](example
 
 **Why it is different:** it is not a generic compliance checklist. It decides which checks apply to your project, tests documents against real code, and answers every check with a clear call instead of "consult a lawyer".
 
+## repo-doctor
+
+*Is my code clean and ready to deploy?*
+
+**How it works**
+
+1. Learns the project first: apps, stack, entry points, hosting. It states what it scanned and scans one app at a time.
+2. Picks what applies. No MongoDB means the database group is `N/A`; no frontend means the contract group is `N/A`. Every skipped check says why.
+3. Runs a numbered master list of 50 checks (A1 to F7). Every check gets its own row and one result: `PASS`, `FAIL`, `PARTIAL`, `N/A` or `NOT SEEN`, with `file:line` evidence and the exact fix.
+4. Uses the project's own tools (knip, depcheck, madge) if present. It never installs or downloads anything without asking.
+5. Delivers one verdict. It is read-only; fixes happen only on request, and removals only after you confirm the exact list. It never prints secret values.
+
+**What you get**
+
+| Part | Contents |
+|---|---|
+| Full checklist | 50 rows in 6 groups: env and config, MongoDB/Mongoose, dead code, dependencies and build, frontend-backend contract, runtime hygiene |
+| Tally | "50 checks: 12 PASS, 24 FAIL, 14 PARTIAL..." with every FAIL and PARTIAL ID listed |
+| Hosting variable table | Names of the variables to set on Render, Netlify or Vercel (never values) |
+| Safe cleanup list | Files, exports and packages to remove, each with how to double-check first |
+| Final decision | `HEALTHY` / `NEEDS CLEANUP` / `AT RISK`, the first 3 fixes, and "will it deploy as is?" |
+
+**Try it:** `/repo-doctor` inside your project folder. Example: [sample report](examples/sample-report-repo-doctor-en.md) (fictional MERN app).
+
+**Why it is different:** it does not lint or audit packages for CVEs. It finds the problems you meet at deploy time: a missing env name, an unindexed query, a route the frontend calls with the wrong method, code nobody uses. Security and legal risks go to `/legal-check`.
+
 ## Repository structure
 
 ```
@@ -182,11 +219,16 @@ claude-kit/
 │   │   └── skills/project-audit/
 │   │       ├── SKILL.md              # Core instructions
 │   │       └── references/           # Analysis and decision rules
-│   └── legal-check/
+│   ├── legal-check/
+│   │   ├── .claude-plugin/plugin.json
+│   │   └── skills/legal-check/
+│   │       ├── SKILL.md              # Core instructions
+│   │       └── references/checks.md  # The 60-check master list
+│   └── repo-doctor/
 │       ├── .claude-plugin/plugin.json
-│       └── skills/legal-check/
+│       └── skills/repo-doctor/
 │           ├── SKILL.md              # Core instructions
-│           └── references/checks.md  # The 60-check master list
+│           └── references/           # checks.md (50 checks), scan-recipes.md
 ├── examples/                         # Sample reports
 ├── LICENSE
 └── README.md
