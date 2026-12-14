@@ -1,63 +1,86 @@
-# Detailed checks per area
+# The master checklist (every ID must appear in the report)
 
-Use only the areas that apply. For each check record: result, evidence (`file:line` / URL), fix.
+Every check is worded so that HAS = the good state. If the check says "X exists" and X exists, it is HAS; if it is a risk that does not exist, word it as the safe state.
+A check that depends on something absent is `N/A`, never `NOT SEEN` (example: stock images when the site has none).
 
-## 1. Consent to process personal data
-- Every form/signup/login/contact/newsletter/checkout: list the fields (name, phone, email, address, files, IDs).
-- Is the purpose stated BEFORE submit, next to the button?
-- Checkbox exists, is NOT pre-ticked, is required only when consent is the legal basis, and the submit button is blocked without it.
-- Consent text names what is collected and links to the privacy policy (a real link, not "#").
-- Server side: is the consent flag/time stored, or only a client checkbox? Does the backend accept the request without it?
-- Withdrawal / contact route for data requests is shown.
-- Chat bots, Telegram/WhatsApp forwarding, CRM or email services: data leaves to a third party, mention it.
+Each check gets exactly one result: **HAS** (bor) / **MISSING** (yo'q) / **PARTIAL** / **N/A** (project does not need it, give the reason) / **NOT SEEN** (no access; give your best judgment in the verdict anyway).
+Evidence for each: `file:line`, URL, or the exact text/element seen.
 
-## 2. Privacy policy
-- Reachable from footer AND from every data-collecting form.
-- Contains: operator name and contact, data types, purposes, legal basis (where the law needs it), recipients and third-party services actually used, storage place and period, user rights and how to exercise them, cookie section, last-updated date.
-- Language matches the audience (users read it).
-- Compare to code: every analytics, form backend, bot, CDN, font host, payment or auth provider found in code must appear in the text. Mismatch = FAIL.
-- Generic template with placeholders, or a copy of another company's policy = FAIL.
+## A. Personal-data consent
+- A1 Project collects personal data (list every form/field: name, phone, email, address, files, voice, IDs)
+- A2 Purpose is stated before submit, next to the button
+- A3 Consent is an explicit action (checkbox/button), not just a sentence under the button
+- A4 Checkbox is NOT pre-ticked and submit is blocked without it
+- A5 Consent text links to a real privacy policy
+- A6 Server stores proof of consent (flag + time), backend rejects requests without it
+- A7 Way to withdraw consent / contact for data requests is shown
+- A8 Minors: age or parent/guardian consent step exists (only if minors can use it)
+- A9 Third-party recipients of the data (bots, CRM, email, AI APIs) are named at collection
 
-## 3. Cookies and trackers
-- Inventory: analytics, session replay, ad pixels, social widgets, embedded video/maps, chat widgets, A/B tools, localStorage/sessionStorage keys, first and third party cookies.
-- Strictly necessary (session, security, language, theme) need no consent; everything else does where the applicable law requires it.
-- Do scripts load before the visitor chooses? Look in `index.html`, tag managers, framework `_document`/layout files.
-- Banner: reject is as easy as accept, no pre-ticked categories, choice can be changed later, choice is remembered.
-- No non-essential trackers = no banner needed. Say so; do not demand one.
-- Session replay or heatmaps on forms can capture personal data: treat as higher risk.
+## B. Privacy policy
+- B1 Policy page exists and opens (no 404, no empty page)
+- B2 Linked from footer AND from every data form
+- B3 Operator name and contact are filled in (no blank/placeholder fields)
+- B4 Lists data types collected
+- B5 States purposes (and legal basis where the law needs it)
+- B6 Names every third-party recipient actually used in code (analytics, AI, payments, fonts, bots)
+- B7 States storage place and retention period
+- B8 States user rights and how to use them (and response time)
+- B9 Has a children section (if minors use it)
+- B10 Cross-border transfer is disclosed (if data leaves the country)
+- B11 Text matches real behavior in code (list every mismatch)
+- B12 Available in the language(s) of the audience
+- B13 Has an effective/updated date
 
-## 4. Terms / offer and seller details
-- Applies when money, orders, subscriptions, bookings, or a business offers services.
-- Needs: what is sold, price incl. taxes/fees, payment, delivery or delivery of service, cancel/return/refund rules, liability limits, dispute route, governing law, acceptance point (checkbox or clear action) before payment.
-- Operator details the local law requires (legal name, registration number, address, contact). Individuals and sole traders: check what applies in that country.
-- Terms must match the real business flow; a copied offer for a different business model = FAIL.
+## C. Cookies and trackers
+- C1 Inventory of cookies, localStorage/sessionStorage keys, analytics, pixels, session replay, ad/social SDKs, embeds
+- C2 Project is free of non-essential trackers, or they are all declared and consented (if there are none, C3-C6 are N/A and no banner is needed)
+- C3 Nothing non-essential fires before the visitor chooses
+- C4 Banner/settings exist; reject is as easy as accept
+- C5 Choice is stored and can be changed later
+- C6 Cookie/tracker section of the policy matches reality
 
-## 5. Licenses of content
-- Inventory images, icons, fonts, video, audio, illustrations, code/templates, logos, text, 3D models.
-- For each: own work / licensed / free-license / unknown. Record source and license evidence if present (license file, receipt, attribution, URL).
-- Open-source dependencies: check license compatibility with the project's use (copyleft in closed code, missing notices).
-- Brand logos and client names: permission to show.
-- Fonts from a CDN: license is usually open; self-hosted commercial fonts need a license.
-- Unknown source = UNVERIFIED with the exact proof to collect; never write "stolen" or "pirated".
-- AI-generated assets: check the generator's terms for commercial use.
+## D. Terms / offer / seller details
+- D1 Money, orders, subscriptions or a business offer exist (if no: D2–D9 are N/A)
+- D2 Terms/offer page exists and opens
+- D3 Seller/operator identity: legal name, registration number, address, phone, email (each one)
+- D4 Price, taxes/fees and what is included are clear
+- D5 Payment method and when service starts are stated
+- D6 Cancel / refund / return rules are stated
+- D7 Liability limits and dispute route stated
+- D8 Acceptance point exists before payment (checkbox or clear action) and is recorded
+- D9 Text matches the real business flow (no copied foreign offer)
 
-## 6. Reviews, claims and results
-- Testimonials: real named person, permission, date, source link or screenshot; photos not stock.
-- Ratings: how computed, source, count.
-- "10 000 clients", "#1", "guaranteed result": backed by evidence or removed.
-- Before/after, case studies: client consent.
-- Duplicate wording, stock photos, identical dates, unreachable authors = fake-review signals; report as signals, not as a verdict.
+## E. Licenses of content
+- E1 Own images/illustrations/logos: ownership known
+- E2 Third-party images/stock/icons: license or source recorded
+- E3 Fonts: self-owned, open license, or licensed
+- E4 Video/audio/music/voice: source and commercial-use right
+- E5 AI-generated assets: generator terms allow commercial use
+- E6 Open-source dependencies: licenses compatible, notices kept
+- E7 Third-party brand names/logos shown with permission
 
-## Other risks (only if relevant)
-- Secrets in frontend code (API tokens, bot tokens, keys): HIGH, rotate, move to server.
-- Forms without server validation, rate limit or anti-abuse; open endpoints.
-- Auth and access control, password storage, account deletion and data export.
-- Children's data, health or biometric data (stricter rules).
-- Payment handled by a certified provider, no card data on own server.
-- Accessibility basics, contact/support channel, security headers/HTTPS.
-- Third-party SDKs that send data abroad.
+## F. Reviews and claims
+- F1 Testimonials/ratings/client logos shown (if no: F2–F6 are N/A)
+- F2 Each testimonial is a real, named, permitted person with a source
+- F3 Ratings: computation and source shown
+- F4 No fake-review signals (stock photos, duplicate wording, same dates)
+- F5 Numeric claims (users, results, rankings) are backed by evidence
+- F6 Case studies/client names have client permission
+
+## G. Other risks (include only the ones that fit the project)
+- G1 Secrets (API keys, bot tokens, passwords) not in frontend code or public repo
+- G2 Forms have server-side validation and rate limiting / anti-abuse
+- G3 Passwords hashed, auth and access control correct, no open admin endpoints
+- G4 Account deletion and data export available
+- G5 Payments go through a certified provider; no card data on own server
+- G6 Security headers (HSTS, CSP, nosniff, referrer) and HTTPS
+- G7 Contact/support channel visible
+- G8 Accessibility basics
+- G9 Third-party SDK/API data transfer abroad is known and disclosed
+- G10 Children's or sensitive data handled with stricter care (its result must equal A8/B9 when minors are involved: same problem, same result)
 
 ## Jurisdiction notes
 - Name the operator's country and the users' countries first.
-- Local personal-data law of those countries; GDPR/ePrivacy if EU users are targeted; CCPA/CPRA for California users; others only if they plausibly reach the project.
-- Cite document, article and an official link for each legal claim. If you cannot verify the current text, say "not verified" instead of quoting from memory.
+- Apply the local personal-data law of those countries; GDPR/ePrivacy only if EU users are targeted; CCPA/CPRA for California users.
+- Cite document, article and official link for each legal claim; if the current text is not verified, say so instead of quoting from memory.

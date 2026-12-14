@@ -15,7 +15,7 @@
     {
       "name": "legal-check",
       "source": "./plugins/legal-check",
-      "description": "Evidence-based audit of a website for consent, privacy, cookies, terms, licenses and fake reviews. One verdict, first 3 fixes. Reports in your language."
+      "description": "Numbered 60-check legal and trust audit of a website: consent, privacy, cookies, terms, licenses, reviews. HAS/MISSING per check, one verdict. Reports in your language."
     }
   ]
 }

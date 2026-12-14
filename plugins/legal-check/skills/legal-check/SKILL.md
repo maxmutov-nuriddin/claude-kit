@@ -15,7 +15,7 @@ This is a technical audit of what the project does, not legal advice. Say so onc
 
 ## LANGUAGE
 
-Write the whole report in the language the user writes in. Keep these labels in English and translate them in brackets on first use: **PASS, FAIL, PARTIAL, N/A, UNVERIFIED, FACT, ANALYSIS, ASSUMPTION, READY, READY WITH FIXES, NOT READY**. Keep product names, file paths and code in their original form.
+Write the whole report in the language the user writes in. Keep these labels in English and translate them in brackets on first use: **HAS, MISSING, PARTIAL, N/A, NOT SEEN, READY, READY WITH FIXES, NOT READY**. Keep product names, file paths and code in their original form.
 
 ## STEP 1: LEARN THE PROJECT (read-only)
 
@@ -35,8 +35,8 @@ Go through these six areas and give each its own decision for this project.
 | 2 | **Privacy policy** | Personal data or trackers exist | Does it exist and sit next to the form? Does it name data types, purposes, recipients, retention, user rights, operator and contact? **Does it match what the code really does?** |
 | 3 | **Cookies and trackers** | Analytics, pixels, ad or social SDKs, non-essential cookies/storage | Which run, who sets them, do they fire **before** consent, can the user refuse as easily as accept? No trackers means no banner needed. |
 | 4 | **Terms/offer and seller details** | Payments, orders, subscriptions, paid services, or a business operating the site | Terms, price, refund/cancel rules, where terms are accepted, operator identity and contacts required by local law. |
-| 5 | **Licenses** | Third-party images, fonts, icons, video, music, text, code, logos | Is there a source or license for each? Are attribution and use limits met? Missing proof = `UNVERIFIED`, never "stolen". |
-| 6 | **Reviews and claims** | Testimonials, ratings, client logos, results or statistics | Are they real, permitted, sourced? Signs of fake/duplicate reviews? Are numeric claims backed? Unprovable = `UNVERIFIED`, never "fake". |
+| 5 | **Licenses** | Third-party images, fonts, icons, video, music, text, code, logos | Is there a source or license for each? Are attribution and use limits met? Missing proof = `NOT SEEN`, never "stolen". |
+| 6 | **Reviews and claims** | Testimonials, ratings, client logos, results or statistics | Are they real, permitted, sourced? Signs of fake/duplicate reviews? Are numeric claims backed? Unprovable = `NOT SEEN`, never "fake". |
 
 Add other risks **only if they matter for this project** (authentication and access control, payment security, accessibility, account deletion/data export, children's data, third-party SDK data transfer). No padding.
 
@@ -46,13 +46,15 @@ Find the likely jurisdiction (operator and users). Apply only laws that plausibl
 
 ## STEP 4: EVIDENCE AND STATUS
 
-Tag each finding **FACT** (seen in code/page/doc), **ANALYSIS** (inferred from facts), **ASSUMPTION**, or **UNVERIFIED** (no access). Cite `file:line`, URL, form name or endpoint. Code that exists is not proof it runs in production; a page seen live is not proof of every environment.
+Tag each finding **FACT** (seen in code/page/doc), **ANALYSIS** (inferred from facts), **ASSUMPTION**, or **NOT SEEN** (no access). Cite `file:line`, URL, form name or endpoint. Code that exists is not proof it runs in production; a page seen live is not proof of every environment.
 
-Per requirement give one status: **PASS**, **FAIL**, **PARTIAL**, **N/A** (with reason), **UNVERIFIED**. Never show `UNVERIFIED` as `PASS`. Absence of evidence is not "no problem", and not automatically a violation.
+Per check give one result: **HAS**, **MISSING**, **PARTIAL**, **N/A** (with reason), **NOT SEEN**. Never show `NOT SEEN` as `HAS`. Absence of evidence is not "no problem", and not automatically a violation.
 
 Risk: **HIGH** (serious legal, money, security or user-harm exposure), **MEDIUM**, **LOW**. Not everything is HIGH; justify each.
 
 ## STEP 5: BE DECISIVE
+
+A legal point you cannot verify is not left open: write the single most likely call, then one clause on what would confirm it ("probably MISSING; confirm in the backend code"). Never end a finding with "needs checking" or "ask a lawyer" as its only content.
 
 Do not hide behind "it depends". For every item give your best judgment from the evidence, what you know and don't know, and a confidence level (an auditor's judgment, not a measured probability). If a gap blocks certainty, say which exact evidence would settle it. Do not soften a finding to please the user, and do not accuse without proof.
 
@@ -60,16 +62,26 @@ Do not repeat one problem under several names, force a requirement that does not
 
 ## REPORT FORMAT
 
-1. **Verdict box**: project type, scope checked, overall state, most serious finding, the first thing to do.
-2. **Project profile**: 5-8 lines.
-3. **Requirements table**: `Area | Applies? | Status | Risk | Evidence (file:line / URL) | Exact fix`. All six areas, plus any extra that matter.
-4. **Findings** (only FAIL/PARTIAL): problem, evidence, why it matters, fix, how to confirm it is fixed.
-5. **What works**: only evidence-backed positives. No filler.
-6. **Fix plan**: now / next / later, each with a clear done-criterion.
-7. **Final verdict**: exactly one of `READY`, `READY WITH FIXES`, `NOT READY`, with the 3 main reasons. If the scope was limited, say the verdict covers only that scope.
-8. **Direct answers**: Safe to launch as is? YES/NO. The most important missing item. The biggest user or legal risk. **First 3 fixes.** Overall confidence 0-100%. One blunt sentence.
+Read `references/checks.md` (it sits in this skill's own folder, `references/checks.md`) and use it as the master checklist. **Every check ID in it must appear in the report, one row each, none skipped. Never merge IDs into ranges like `C3-C6` or `F2-F6`: write each ID on its own row (an `N/A` row can be one short line).** Checks the project does not need are still listed as `N/A` with the reason.
 
-Close with one line: "This is a technical audit, not legal advice."
+1. **Verdict box**: project type, scope checked, overall state, most serious finding, first thing to do.
+2. **Project profile**: 5-8 lines.
+3. **Full checklist** (the core of the report), grouped A to G: `ID | Check | Result (HAS / MISSING / PARTIAL / N/A / NOT SEEN) | Evidence | Fix (only if not HAS)`. Short cells, one fact per row.
+4. **Tally**: `Total N checks: HAS x, MISSING y, PARTIAL z, N/A k, NOT SEEN u`, then the list of every MISSING and PARTIAL ID.
+5. **Findings**: one block per MISSING/PARTIAL group: problem, evidence, why it matters, fix, how to confirm.
+6. **What works**: only evidence-backed positives.
+7. **Fix plan**: now / next / later, each with a done-criterion.
+8. **Final verdict**: exactly one of `READY`, `READY WITH FIXES`, `NOT READY`, with the 3 main reasons.
+9. **Direct answers**: Safe to launch as is? YES/NO. Most important missing item. Biggest user or legal risk. First 3 fixes. Confidence 0-100%. One blunt sentence.
+
+Close with: "This is a technical audit, not legal advice."
+
+### Rules for a clear, no-hedging report
+- Give a result for every check. If you could not access the evidence, mark `NOT SEEN` and still state your best judgment in one short phrase ("probably MISSING because ..."). Never leave a check without a call.
+- No filler like "may", "possibly", "it depends" in the result cells. Facts only; doubts go into the one-line evidence.
+- Keep the whole checklist scannable: no paragraphs inside table cells.
+- Linked checks must agree (A8 and G10 about minors, B3 and D3 about operator details, B10 and G9 about cross-border transfer). Never give the same problem two different results.
+- A claim that the policy matches the code needs a named check (B11) with the mismatches listed, not a general statement.
 
 ## LIMITS
 

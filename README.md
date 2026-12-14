@@ -8,7 +8,7 @@ A growing kit of practical, open-source skills for AI coding agents. Each skill 
 
 **Does your startup idea or side project deserve more of your time?** `project-audit` is a free, open-source skill for Claude Code (and other AI coding agents that read the Agent Skills format) that audits an idea, a project in progress, or a finished product with 10 skeptical WHY questions, then gives one decisive verdict. No flattery: it checks evidence, market demand, risks, and the next concrete step.
 
-Keywords: project audit, startup idea validation, idea validation with AI, Claude Code skill, Claude skills, Agent Skills, SKILL.md, product audit, 10 WHY method, go/no-go decision, indie hacker, side project.
+Keywords: legal check, website compliance audit, privacy policy check, cookie consent check, GDPR website audit, project audit, startup idea validation, idea validation with AI, Claude Code skill, Claude skills, Agent Skills, SKILL.md, product audit, 10 WHY method, go/no-go decision, indie hacker, side project.
 
 ## Skills
 
@@ -26,6 +26,11 @@ Keywords: project audit, startup idea validation, idea validation with AI, Claud
       <td><code>/project-audit</code></td>
       <td>Honest 10-WHY audit of any idea, project, or finished product. Ends with one verdict: CONTINUE, CHANGE DIRECTION, PROCEED WITH CONDITIONS, or STOP. Replies in your language.</td>
     </tr>
+    <tr>
+      <td><a href="plugins/legal-check"><b>legal-check</b></a></td>
+      <td><code>/legal-check</code></td>
+      <td>Evidence-based legal and trust checklist for a website or web product: consent, privacy policy, cookies, terms and seller details, licenses, reviews. 60 numbered checks, each marked HAS / MISSING / PARTIAL / N/A, then one verdict: READY, READY WITH FIXES, or NOT READY. Replies in your language. Technical audit, not legal advice.</td>
+    </tr>
   </tbody>
 </table>
 
@@ -33,19 +38,26 @@ More skills will be added over time. See [Adding a skill](#adding-a-skill).
 
 ## Install
 
-### Claude Code: clean `/project-audit` command (recommended)
+### Claude Code: clean `/project-audit` and `/legal-check` commands (recommended)
+
+Install one skill, or both, with one command:
 
 ```bash
 git clone --depth 1 https://github.com/maxmutov-nuriddin/claude-kit /tmp/claude-kit \
   && mkdir -p ~/.claude/skills \
-  && cp -R /tmp/claude-kit/plugins/project-audit/skills/project-audit ~/.claude/skills/ \
+  && cp -R /tmp/claude-kit/plugins/project-audit/skills/project-audit \
+           /tmp/claude-kit/plugins/legal-check/skills/legal-check \
+           ~/.claude/skills/ \
   && rm -rf /tmp/claude-kit
 ```
+
+(Only want one? Keep just that folder in the `cp` line.)
 
 Restart Claude Code, then run:
 
 ```
 /project-audit I have an idea: a Telegram bot that reminds freelancers to invoice clients.
+/legal-check https://your-site.com
 ```
 
 or just describe what you need in any language, and Claude will pick the skill automatically:
@@ -53,7 +65,8 @@ or just describe what you need in any language, and Claude will pick the skill a
 - "Audit my project: ..."
 - "I have a startup idea, is it worth building?"
 - "I finished my app. Review it before I launch."
-- "Should I continue this project or stop?"
+- "Is my website legal to launch? Check privacy, cookies and consent."
+- "What does my site miss: privacy policy, offer, licenses?"
 
 To update, run the same command again.
 
@@ -62,13 +75,14 @@ To update, run the same command again.
 ```
 /plugin marketplace add maxmutov-nuriddin/claude-kit
 /plugin install project-audit@claude-kit
+/plugin install legal-check@claude-kit
 ```
 
-Claude Code shows plugin skills with a namespace (`project-audit:project-audit`). Typing `/project-audit` still works.
+Plugin skills carry a namespace (`legal-check:legal-check`). For the short `/legal-check` command, use the copy install above.
 
 ### Claude.ai
 
-Zip the folder `plugins/project-audit/skills/project-audit` and upload it as a custom skill in your Claude settings.
+Zip the folder `plugins/<skill>/skills/<skill>` (for example `plugins/legal-check/skills/legal-check`) and upload it as a custom skill in your Claude settings.
 
 ### Let your AI agent install it
 
@@ -80,7 +94,7 @@ Chat-only assistants cannot write to your computer; use the manual steps below.
 
 ### Other agents (manual)
 
-Skills in this repo follow the open Agent Skills format: a folder with a `SKILL.md` file plus optional `references/`. For any compatible agent, copy `plugins/project-audit/skills/project-audit` into that agent's skills directory (see its documentation for the exact location).
+Skills in this repo follow the open Agent Skills format: a folder with a `SKILL.md` file plus optional `references/`. For any compatible agent, copy `plugins/<skill>/skills/<skill>` (for example `plugins/legal-check/skills/legal-check`) into that agent's skills directory (see its documentation for the exact location).
 
 ## Compatible agents
 
@@ -141,17 +155,41 @@ The report is written in the language you write in (Uzbek, English, Russian, and
 
 Most AI feedback is encouraging by default. This skill is built to be the opposite: it must commit to answers, refuse to hide behind missing data, and choose exactly one verdict. If the evidence is weak, the report says so plainly.
 
+## legal-check
+
+### How it works
+
+1. **Learns the project first**: reads forms, routes, scripts, policies and styles, and states what it could and could not reach. It never judges a whole project from one page.
+2. **Picks what applies**: a site with no forms and no trackers does not get a consent banner demand. Skipped checks are listed as `N/A` with the reason.
+3. **Runs a numbered master list** of 60 checks (A1 to G10) across consent, privacy policy, cookies and trackers, terms and seller details, licenses, reviews and claims, plus other risks. Every check gets one row: `HAS`, `MISSING`, `PARTIAL`, `N/A` or `NOT SEEN`, with evidence (`file:line` or URL) and the exact fix.
+4. **Compares documents to code**: a policy that names services the code does not use, or leaves out ones it does, is reported.
+5. **Ends with one verdict**: `READY`, `READY WITH FIXES` or `NOT READY`, the first 3 fixes, and a count such as "60 checks: 16 HAS, 7 MISSING, 18 PARTIAL...".
+
+It is read-only: it does not change code, submit forms or send payments, and it never prints secrets. It is a technical audit, not legal advice.
+
+### Try it
+
+```
+/legal-check https://your-site.com
+/legal-check (inside a project folder, it reads the code)
+```
+
 ## Repository structure
 
 ```
 claude-kit/
 ├── .claude-plugin/marketplace.json   # Marketplace listing for all skills
 ├── plugins/
-│   └── project-audit/
+│   ├── project-audit/
+│   │   ├── .claude-plugin/plugin.json
+│   │   └── skills/project-audit/
+│   │       ├── SKILL.md              # Core instructions
+│   │       └── references/           # Analysis and decision rules
+│   └── legal-check/
 │       ├── .claude-plugin/plugin.json
-│       └── skills/project-audit/
+│       └── skills/legal-check/
 │           ├── SKILL.md              # Core instructions
-│           └── references/           # Analysis and decision rules
+│           └── references/checks.md  # The 60-check master list
 ├── examples/                         # Sample reports
 ├── LICENSE
 └── README.md
