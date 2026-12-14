@@ -1,0 +1,8 @@
+{
+  "name": "legal-check",
+  "version": "1.0.0",
+  "description": "Evidence-based audit of a website or web product for privacy, consent, cookies, terms, licenses and fake-review risks. One verdict, a short fix list. Reports in your language.",
+  "author": { "name": "Nuriddin Maxmutov" },
+  "license": "MIT",
+  "keywords": ["compliance", "privacy", "gdpr", "cookies", "audit", "website"]
+}

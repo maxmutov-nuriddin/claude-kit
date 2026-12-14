@@ -1,12 +1,21 @@
 {
   "name": "claude-kit",
-  "owner": { "name": "Nuriddin Maxmutov" },
-  "metadata": { "description": "A growing kit of practical skills for Claude." },
+  "owner": {
+    "name": "Nuriddin Maxmutov"
+  },
+  "metadata": {
+    "description": "A growing kit of practical skills for Claude."
+  },
   "plugins": [
     {
       "name": "project-audit",
       "source": "./plugins/project-audit",
       "description": "Skeptical 10-WHY audit of any project or idea with a decisive verdict. Reports in your language."
+    },
+    {
+      "name": "legal-check",
+      "source": "./plugins/legal-check",
+      "description": "Evidence-based audit of a website for consent, privacy, cookies, terms, licenses and fake reviews. One verdict, first 3 fixes. Reports in your language."
     }
   ]
 }
