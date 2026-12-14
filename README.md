@@ -45,6 +45,16 @@ Keywords: repo doctor, code health check, dead code finder, .env audit, Mongoose
   </tbody>
 </table>
 
+### Which one when
+
+| Your situation | Run |
+|---|---|
+| "I have an idea. Should I build it?" or "Should I keep going?" | `/project-audit` |
+| "My code is written. What breaks at deploy, what is unused?" | `/repo-doctor` |
+| "The site is ready. Can I launch it legally?" | `/legal-check` |
+
+A typical order for a finished web project: `/repo-doctor` (fix the code), then `/legal-check` (fix the paperwork), then `/project-audit` (decide what to do next). Each one works fully on its own.
+
 More skills will be added over time. See [Adding a skill](#adding-a-skill).
 
 ## Install
@@ -238,7 +248,7 @@ claude-kit/
 
 1. Create `plugins/<skill-name>/` with a `.claude-plugin/plugin.json` and `skills/<skill-name>/SKILL.md`.
 2. Add it to the `plugins` array in `.claude-plugin/marketplace.json`.
-3. Add a row to the Skills table above.
+3. Add a row to the Skills table above, a section below, and the skill to the table in `INSTALL.md`.
 
 ## Contributing
 
