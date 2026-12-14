@@ -6,7 +6,12 @@
 
 A growing kit of practical, open-source skills for AI coding agents. Each skill is a standalone plugin built on the open [Agent Skills](https://agentskills.io) format: install only what you need.
 
-**Does your startup idea or side project deserve more of your time?** `project-audit` is a free, open-source skill for Claude Code (and other AI coding agents that read the Agent Skills format) that audits an idea, a project in progress, or a finished product with 10 skeptical WHY questions, then gives one decisive verdict. No flattery: it checks evidence, market demand, risks, and the next concrete step.
+**Two free skills, two questions every builder faces.**
+
+- **Is this idea or project worth my time?** `project-audit` audits an idea, a project in progress, or a finished product with 10 skeptical WHY questions, then gives one decisive verdict. No flattery: it checks evidence, market demand, risks, and the next concrete step.
+- **Is my website safe to launch?** `legal-check` runs a numbered 60-check list on a site or web product (consent, privacy policy, cookies, terms and seller details, licenses, reviews), marks every check HAS or MISSING with evidence, and gives one verdict plus the first 3 fixes.
+
+Both work in Claude Code and in other AI coding agents that read the Agent Skills format, and both reply in your language.
 
 Keywords: legal check, website compliance audit, privacy policy check, cookie consent check, GDPR website audit, project audit, startup idea validation, idea validation with AI, Claude Code skill, Claude skills, Agent Skills, SKILL.md, product audit, 10 WHY method, go/no-go decision, indie hacker, side project.
 
