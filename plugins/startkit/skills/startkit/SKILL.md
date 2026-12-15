@@ -36,7 +36,9 @@ Write in the language the user writes in. Keep file paths, skill names and label
 4. **Turn on the reminder hooks (Claude Code only; skip silently elsewhere).** This is what makes startkit keep working after setup without the user typing anything. Copy `scripts/hook.sh` from this skill's folder to `.startkit/hook.sh` and make it executable. Then merge two hooks into `.claude/settings.local.json` (create the file if missing, keep every existing key, never overwrite; if the file is not valid JSON, skip this step and say so in one line):
    - `UserPromptSubmit` -> command `[ -x "$CLAUDE_PROJECT_DIR/.startkit/hook.sh" ] && "$CLAUDE_PROJECT_DIR/.startkit/hook.sh" prompt || true`
    - `Stop` -> command `[ -x "$CLAUDE_PROJECT_DIR/.startkit/hook.sh" ] && "$CLAUDE_PROJECT_DIR/.startkit/hook.sh" stop || true`
-   The script only prints a reminder (read the map, pick a skill, refresh the map after changes). It writes nothing and uses no network. Say in the ready message that the hooks were added, where, and that they only remind.
+   The script only prints JSON for the agent; it writes nothing and uses no network. In `prompt` mode it reads the user's message, matches it by keywords against the request types in `references/routing.md`, and, when it matches and the skill is in PROJECT.md's "Installed skills" table, tells the agent which skill to invoke first with the Skill tool and what decides the next one. Questions and explanations get no routing. In `stop` mode it asks for a map refresh when project files changed. Say in the ready message that the hooks were added, where, and that they only print instructions.
+
+   **When a routing line from the hook is in context, follow it:** invoke the named skill through the Skill tool (read-only), read its result, decide the next step as the line says, and log `Skills run: <name> -> <verdict>` in SESSION.md. Reviewing the code yourself does not replace invoking the skill.
 5. **Finish with a short ready message, not a question.** At most 5 lines: stack in one line, the skills you will use (names only), one risk if you saw one (for example a credentials file not covered by `.gitignore`: report it, do not change it), and what was created (including the hooks, if added). Last line, bold, no question mark: `**Tayyor. Loyihani boshlang, boshqa hech narsa kerak emas.**` (in the user's language). Do not suggest running a skill now and do not offer extras.
 
 ## LATER RUNS (`.startkit/` exists)
@@ -137,5 +139,5 @@ After each finished step, append 3 to 5 lines to `.startkit/SESSION.md` (date, g
 
 - Never store or print secret values, tokens or connection strings.
 - Never run a skill's fix mode on its own; the user decides.
-- Never claim background monitoring inside the skill itself. Automatic reminders come from the two hooks startkit adds to `.claude/settings.local.json` (Claude Code only) and from the `CLAUDE.md` note on other agents, where they are best effort, not guaranteed.
+- Never claim background monitoring inside the skill itself. Automatic routing comes from the two hooks startkit adds to `.claude/settings.local.json` (Claude Code only) and from the `CLAUDE.md` note on other agents, where it is best effort, not guaranteed. Hook routing is keyword matching: it was tested on one payment request, one deploy request and one plain question; other phrasings may be missed.
 - If something cannot be done, say what is missing in one line.
