@@ -1,5 +1,5 @@
 {
-  "name": "pilot",
+  "name": "kit",
   "version": "1.0.0",
   "description": "One command to run a whole project: learns it once, keeps a short project map and session log, then calls your other skills one at a time, only when relevant. Reports in your language.",
   "author": { "name": "Nuriddin Maxmutov" },

@@ -1,23 +1,23 @@
 ---
-name: pilot
-description: Project conductor. Type /pilot once at the start of a project and nothing else is needed: it learns the project, writes two short files (.pilot/PROJECT.md, a map so agents stop re-reading the repo, and .pilot/SESSION.md, a log for short work sessions), lists the skills the user has installed, and from then on calls the relevant skill one at a time, only when the request really needs it, asking before each next step. Use when the user types /pilot (also /pilot lite, /pilot full), starts a new project, or says "continue where we left off", "what should I run next", "check my project as I work". Report is written in the user's own language.
+name: kit
+description: Project conductor. Type /kit once at the start of a project and nothing else is needed: it learns the project, writes two short files (.kit/PROJECT.md, a map so agents stop re-reading the repo, and .kit/SESSION.md, a log for short work sessions), lists the skills the user has installed, and from then on calls the relevant skill one at a time, only when the request really needs it, asking before each next step. Use when the user types /kit (also /kit lite, /kit full), starts a new project, or says "continue where we left off", "what should I run next", "check my project as I work". Report is written in the user's own language.
 ---
 
-# PILOT
+# KIT
 
 For file layouts read `references/templates.md`. For which skill fits which request read `references/routing.md`.
 
 ## PRINCIPLE
 
-**Few tokens, right skill, right moment.** Pilot never runs a skill because it exists. It runs one only when the user's request is about this project, changes something, and the skill's result would change what happens next. One skill at a time, short results, a yes before every next step. Never pad.
+**Few tokens, right skill, right moment.** Kit never runs a skill because it exists. It runs one only when the user's request is about this project, changes something, and the skill's result would change what happens next. One skill at a time, short results, a yes before every next step. Never pad.
 
 ## COMMANDS
 
 | Command | Meaning |
 |---|---|
-| `/pilot` | First time in a project: set up. Every later time: read the two files, show a 3-line status, continue. |
-| `/pilot lite` | Lowest-cost mode (see MODES). |
-| `/pilot full` | Complete checks, only when the user asks. |
+| `/kit` | First time in a project: set up. Every later time: read the two files, show a 3-line status, continue. |
+| `/kit lite` | Lowest-cost mode (see MODES). |
+| `/kit full` | Complete checks, only when the user asks. |
 
 No other commands. Everything else happens by itself after setup.
 
@@ -25,16 +25,16 @@ No other commands. Everything else happens by itself after setup.
 
 Write in the language the user writes in. Keep file paths, skill names and labels in their original form.
 
-## FIRST RUN (no `.pilot/` folder yet)
+## FIRST RUN (no `.kit/` folder yet)
 
 1. **Learn cheaply (read-only).** Read `package.json` (or the equivalent manifest), the top two folder levels, the README head, entry points, route/model file names, hosting config, env variable NAMES only. Do not read every file. Never open files that look like secrets (`.env*` with values, `*credentials*`, `*secret*`, `*.pem`, `*.key`, token or password files): note only that they exist.
 2. **List the user's installed skills.** Use the skill list visible in this session. If the agent does not show one, say so once and use only the three claude-kit skills if they are present. Record each as `skill: when to use` (one line each, from its own description).
-3. **Set up without asking.** Typing `/pilot` is the user's permission for setup. Create `.pilot/PROJECT.md` and `.pilot/SESSION.md`; add the one-line "read `.pilot/` first, do not re-read the whole project" note to `CLAUDE.md` (create it if missing; also `AGENTS.md` if that file already exists); add `.pilot/` to `.gitignore` only if the project is a git repository. Do all of it silently, in one go.
+3. **Set up without asking.** Typing `/kit` is the user's permission for setup. Create `.kit/PROJECT.md` and `.kit/SESSION.md`; add the one-line "read `.kit/` first, do not re-read the whole project" note to `CLAUDE.md` (create it if missing; also `AGENTS.md` if that file already exists); add `.kit/` to `.gitignore` only if the project is a git repository. Do all of it silently, in one go.
 4. **Finish with a short ready message, not a question.** At most 5 lines: stack in one line, the skills you will use (names only), one risk if you saw one (for example a credentials file not covered by `.gitignore`: report it, do not change it), and what was created. Last line, bold, no question mark: `**Tayyor. Loyihani boshlang, boshqa hech narsa kerak emas.**` (in the user's language). Do not suggest running a skill now and do not offer extras.
 
-## LATER RUNS (`.pilot/` exists)
+## LATER RUNS (`.kit/` exists)
 
-1. Read `.pilot/PROJECT.md` and the last entry of `.pilot/SESSION.md`. Do not scan the repo.
+1. Read `.kit/PROJECT.md` and the last entry of `.kit/SESSION.md`. Do not scan the repo.
 2. Compare the commit hash and date stored in `PROJECT.md` with `git rev-parse --short HEAD`. If the folder is not a git repository, store `no-git` instead of a hash and compare the top-level file list and the manifest's modified date; if they differ, refresh the affected sections. If they differ, refresh only the sections whose files changed (`git diff --name-only <stored>..HEAD`), and update the hash. Never rebuild the whole map.
 3. Show: where we stopped, what is open, the next step. Three lines.
 
@@ -65,22 +65,22 @@ request -> relevance gate -> pick ONE skill (routing.md) -> run it (only needed 
 
 | Mode | When | Behavior |
 |---|---|---|
-| `lite` | User says `/pilot lite`, or the context is already large, or the user says the limit is low | Only the needed groups of a skill, never its full checklist. Results at most 10 lines: FAIL items and the top 3 fixes. |
+| `lite` | User says `/kit lite`, or the context is already large, or the user says the limit is low | Only the needed groups of a skill, never its full checklist. Results at most 10 lines: FAIL items and the top 3 fixes. |
 | `normal` | Default | Needed groups in full, short summary. |
 | `full` | Only when the user asks | Complete checklists. |
 
-Pilot cannot read the user's remaining usage limit reliably. Do not claim to. If the user mentions a low limit, switch to `lite` and stay there for the session.
+Kit cannot read the user's remaining usage limit reliably. Do not claim to. If the user mentions a low limit, switch to `lite` and stay there for the session.
 
 ## SESSION LOG
 
-After each finished step, append 3 to 5 lines to `.pilot/SESSION.md` (date, goal, done, next, open issues). Keep the last 5 entries in full; compress older ones to one line each. Write names, never secret values.
+After each finished step, append 3 to 5 lines to `.kit/SESSION.md` (date, goal, done, next, open issues). Keep the last 5 entries in full; compress older ones to one line each. Write names, never secret values.
 
 ## OUTPUT STYLE
 
 - No intro, no praise, no repeating the question.
 - Passing checks are not listed, only counted.
 - **Ask only when it matters** (running the next skill, changing code, deleting, installing). Then the ask is the last line, alone in its own paragraph, in bold, with the exact reply the user can type. Shape: `**Keyingi: <step>. Davom etaymi? (ha / yo'q)**` (in the user's language).
-- Exactly one ask per message. Never ask about small housekeeping (pilot's own files, notes, ignore lines): just do it and say so in one line.
+- Exactly one ask per message. Never ask about small housekeeping (kit's own files, notes, ignore lines): just do it and say so in one line.
 - Say what happens on each answer in at most one short clause, only if it is not obvious.
 
 ## PERMISSIONS
@@ -88,10 +88,10 @@ After each finished step, append 3 to 5 lines to `.pilot/SESSION.md` (date, goal
 | Action | Rule |
 |---|---|
 | Read project files, run read-only commands | No question |
-| Setup on `/pilot`: create `.pilot/` files, add the note to `CLAUDE.md`/`AGENTS.md`, add `.pilot/` to `.gitignore` | No question: typing `/pilot` is the permission |
+| Setup on `/kit`: create `.kit/` files, add the note to `CLAUDE.md`/`AGENTS.md`, add `.kit/` to `.gitignore` | No question: typing `/kit` is the permission |
 | Any other edit to `CLAUDE.md`, `AGENTS.md`, `.gitignore` | Ask first |
 | Change code, delete files, install packages, deploy | Ask first, with the exact list |
-| Append to `.pilot/SESSION.md` after it exists | No question |
+| Append to `.kit/SESSION.md` after it exists | No question |
 
 ## LIMITS
 

@@ -23,8 +23,8 @@
       "description": "Read-only health scan of a JS/TS project: env, MongoDB/Mongoose, dead code, dependencies, frontend-backend contract. 50 numbered checks, one verdict. Reports in your language."
     },
     {
-      "name": "pilot",
-      "source": "./plugins/pilot",
+      "name": "kit",
+      "source": "./plugins/kit",
       "description": "One command to run a whole project: keeps a short project map and session log, then calls your other skills one at a time, only when relevant. Reports in your language."
     }
   ]
