@@ -27,7 +27,7 @@ Write in the language the user writes in. Keep file paths, skill names and label
 
 ## FIRST RUN (no `.pilot/` folder yet)
 
-1. **Learn cheaply (read-only).** Read `package.json` (or the equivalent manifest), the top two folder levels, the README head, entry points, route/model file names, hosting config, env variable NAMES only. Do not read every file. Never read secret values.
+1. **Learn cheaply (read-only).** Read `package.json` (or the equivalent manifest), the top two folder levels, the README head, entry points, route/model file names, hosting config, env variable NAMES only. Do not read every file. Never open files that look like secrets (`.env*` with values, `*credentials*`, `*secret*`, `*.pem`, `*.key`, token or password files): note only that they exist.
 2. **List the user's installed skills.** Use the skill list visible in this session. If the agent does not show one, say so once and use only the three claude-kit skills if they are present. Record each as `skill: when to use` (one line each, from its own description).
 3. **Ask once**: "Create `.pilot/PROJECT.md` and `.pilot/SESSION.md` in this project?" Create them only after a yes.
 4. **Offer two small extras, each asked separately**: (a) add one line to the project's `CLAUDE.md` / `AGENTS.md`: "Read `.pilot/PROJECT.md` and the last entry of `.pilot/SESSION.md` before scanning the repo. Do not re-read the whole project."; (b) add `.pilot/` to `.gitignore`. Never do either without a yes.
@@ -36,7 +36,7 @@ Write in the language the user writes in. Keep file paths, skill names and label
 ## LATER RUNS (`.pilot/` exists)
 
 1. Read `.pilot/PROJECT.md` and the last entry of `.pilot/SESSION.md`. Do not scan the repo.
-2. Compare the commit hash and date stored in `PROJECT.md` with `git rev-parse --short HEAD`. If they differ, refresh only the sections whose files changed (`git diff --name-only <stored>..HEAD`), and update the hash. Never rebuild the whole map.
+2. Compare the commit hash and date stored in `PROJECT.md` with `git rev-parse --short HEAD`. If the folder is not a git repository, store `no-git` instead of a hash and compare the top-level file list and the manifest's modified date; if they differ, refresh the affected sections. If they differ, refresh only the sections whose files changed (`git diff --name-only <stored>..HEAD`), and update the hash. Never rebuild the whole map.
 3. Show: where we stopped, what is open, the next step. Three lines.
 
 ## RELEVANCE GATE (before any skill is called)
@@ -80,7 +80,9 @@ After each finished step, append 3 to 5 lines to `.pilot/SESSION.md` (date, goal
 
 - No intro, no praise, no repeating the question.
 - Passing checks are not listed, only counted.
-- One question at a time, always the same shape: "Next: X. Continue?"
+- **The ask is always the last line, alone in its own paragraph, in bold, with the exact reply the user can type.** Shape: `**Keyingi: <step>. Davom etaymi? (ha / yo'q)**` (in the user's language). Never bury the ask inside a list or a paragraph.
+- Exactly one ask per message. If there are several extras (for example CLAUDE.md line, .gitignore), ask them one after another in later messages, never all at once.
+- Say what happens on each answer in at most one short clause, only if it is not obvious.
 
 ## PERMISSIONS
 
