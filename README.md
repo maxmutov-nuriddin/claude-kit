@@ -237,13 +237,13 @@ Examples: [idea, English](examples/sample-report-en.md), [idea, Russian](example
 
 1. Type `/startkit` once at the start of a project. It learns the project cheaply (manifest, top folders, entry points, env variable names only) and lists the skills you have installed.
 2. Without further questions (typing `/startkit` is your permission), it creates two short files: `.startkit/PROJECT.md` (a map: stack, structure, routes, models, decisions) and `.startkit/SESSION.md` (what was done and what is next, per work session). Agents read these instead of re-scanning the repo, which saves tokens.
-3. It adds one line to `CLAUDE.md` / `AGENTS.md` (so every new session reads the map first) and `.startkit/` to `.gitignore`, then says it is ready. You start working; no extra setup questions.
+3. It adds a short note to `CLAUDE.md` / `AGENTS.md` and `.startkit/` to `.gitignore`. In Claude Code it also turns on two tiny reminder hooks in `.claude/settings.local.json` (they only print a reminder: read the map, pick a skill, refresh the map after changes; they write nothing and use no network). That is what makes it automatic: you install the skill like any other, type `/startkit` once, and never again. On other agents only the note is added, which works but is not guaranteed.
 4. From then on, for each request it asks three questions: is it about this project, does it change something, would a skill's result change what you do next. If not, it stays silent.
 5. If yes, it runs **one** skill, reads the result, and decides the next step itself (up to 3 read-only skills per request, one after another). You get one combined report. It asks only when the next step changes code, when a choice is yours (not the project's), or when a fact is missing.
 
 **Commands:** `/startkit` is the only one you need. `/startkit lite` (lowest token use) and `/startkit full` (complete checks) are optional.
 
-**What it never does:** run skills in parallel, change code or delete files without asking, start a fix on its own, store secret values, or claim to watch your project in the background by itself. Automatic reminders come from the `CLAUDE.md` line (any agent) or optional hooks (Claude Code plugin install).
+**What it never does:** run skills in parallel, change code or delete files without asking, start a fix on its own, store secret values, or claim to watch your project in the background by itself. Automatic reminders come from the two hooks it adds in Claude Code, or from the `CLAUDE.md` note on other agents (best effort).
 
 **Why it is different:** it spends tokens only where a skill changes the outcome, keeps results short, and remembers the project between short sessions.
 

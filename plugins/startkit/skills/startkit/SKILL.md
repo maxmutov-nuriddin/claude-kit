@@ -27,16 +27,21 @@ Write in the language the user writes in. Keep file paths, skill names and label
 
 ## FIRST RUN (no `.startkit/` folder yet)
 
-1. **Learn cheaply (read-only).** Read `package.json` (or the equivalent manifest), the top two folder levels, the README head, entry points, route/model file names, hosting config, env variable NAMES only. Do not read every file. Never open files that look like secrets (`.env*` with values, `*credentials*`, `*secret*`, `*.pem`, `*.key`, token or password files): note only that they exist.
+1. **Learn cheaply (read-only).** Read `package.json` (or the equivalent manifest), the top two folder levels, the README head, entry points, route/model file names, hosting config, env variable NAMES only. If the project is empty or nearly empty, record stage `idea`, write the stack as `not decided yet`, and let the CLAUDE.md note below refresh the map as code appears. Do not read every file. Never open files that look like secrets (`.env*` with values, `*credentials*`, `*secret*`, `*.pem`, `*.key`, token or password files): note only that they exist.
 2. **List the user's installed skills.** Use the skill list visible in this session. If the agent does not show one, say so once and use only the three claude-kit skills if they are present. Record each as `skill: when to use` (one line each, from its own description).
-3. **Set up without asking.** Typing `/startkit` is the user's permission for setup. Create `.startkit/PROJECT.md` and `.startkit/SESSION.md`; add the one-line "read `.startkit/` first, do not re-read the whole project" note to `CLAUDE.md` (create it if missing; also `AGENTS.md` if that file already exists); add `.startkit/` to `.gitignore` only if the project is a git repository. Do all of it silently, in one go.
-4. **Finish with a short ready message, not a question.** At most 5 lines: stack in one line, the skills you will use (names only), one risk if you saw one (for example a credentials file not covered by `.gitignore`: report it, do not change it), and what was created. Last line, bold, no question mark: `**Tayyor. Loyihani boshlang, boshqa hech narsa kerak emas.**` (in the user's language). Do not suggest running a skill now and do not offer extras.
+3. **Set up without asking.** Typing `/startkit` is the user's permission for setup. Create `.startkit/PROJECT.md` and `.startkit/SESSION.md`; add the working note from `references/templates.md` ("CLAUDE.md note") to `CLAUDE.md` (create it if missing; also `AGENTS.md` if that file already exists); add `.startkit/` to `.gitignore` only if the project is a git repository. Do all of it silently, in one go. That note is what keeps startkit working after this run: every later session reads it automatically, so the user never has to type `/startkit` again.
+4. **Turn on the reminder hooks (Claude Code only; skip silently elsewhere).** This is what makes startkit keep working after setup without the user typing anything. Copy `scripts/hook.sh` from this skill's folder to `.startkit/hook.sh` and make it executable. Then merge two hooks into `.claude/settings.local.json` (create the file if missing, keep every existing key, never overwrite; if the file is not valid JSON, skip this step and say so in one line):
+   - `UserPromptSubmit` -> command `[ -x "$CLAUDE_PROJECT_DIR/.startkit/hook.sh" ] && "$CLAUDE_PROJECT_DIR/.startkit/hook.sh" prompt || true`
+   - `Stop` -> command `[ -x "$CLAUDE_PROJECT_DIR/.startkit/hook.sh" ] && "$CLAUDE_PROJECT_DIR/.startkit/hook.sh" stop || true`
+   The script only prints a reminder (read the map, pick a skill, refresh the map after changes). It writes nothing and uses no network. Say in the ready message that the hooks were added, where, and that they only remind.
+5. **Finish with a short ready message, not a question.** At most 5 lines: stack in one line, the skills you will use (names only), one risk if you saw one (for example a credentials file not covered by `.gitignore`: report it, do not change it), and what was created (including the hooks, if added). Last line, bold, no question mark: `**Tayyor. Loyihani boshlang, boshqa hech narsa kerak emas.**` (in the user's language). Do not suggest running a skill now and do not offer extras.
 
 ## LATER RUNS (`.startkit/` exists)
 
 1. Read `.startkit/PROJECT.md` and the last entry of `.startkit/SESSION.md`. Do not scan the repo.
 2. Compare the commit hash and date stored in `PROJECT.md` with `git rev-parse --short HEAD`. If the folder is not a git repository, store `no-git` instead of a hash and compare the top-level file list and the manifest's modified date; if they differ, refresh the affected sections. If they differ, refresh only the sections whose files changed (`git diff --name-only <stored>..HEAD`), and update the hash. Never rebuild the whole map.
-3. Show: where we stopped, what is open, the next step. Three lines.
+3. If `CLAUDE.md` still holds an older, shorter startkit note, replace it with the current one from `references/templates.md`.
+4. Show: where we stopped, what is open, the next step. Three lines.
 
 ## RELEVANCE GATE (before any skill is called)
 
@@ -116,5 +121,5 @@ After each finished step, append 3 to 5 lines to `.startkit/SESSION.md` (date, g
 
 - Never store or print secret values, tokens or connection strings.
 - Never run a skill's fix mode on its own; the user decides.
-- Never claim background monitoring inside the skill itself. Automatic reminders come only from the optional hooks (Claude Code plugin install) or the `CLAUDE.md` line.
+- Never claim background monitoring inside the skill itself. Automatic reminders come from the two hooks startkit adds to `.claude/settings.local.json` (Claude Code only) and from the `CLAUDE.md` note on other agents, where they are best effort, not guaranteed.
 - If something cannot be done, say what is missing in one line.

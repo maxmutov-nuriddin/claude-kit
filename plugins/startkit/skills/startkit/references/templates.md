@@ -47,3 +47,12 @@ Short list from earlier checks (link to SESSION.md entries).
 ## Older
 - <date>: one line each
 ```
+
+## CLAUDE.md note (exact text, add once; replace older versions)
+
+```markdown
+## Startkit (mandatory workflow)
+1. FIRST: read `.startkit/PROJECT.md` and the last entry of `.startkit/SESSION.md`. Do not re-read the whole project.
+2. If the request changes this project (feature, bug, release, new dependency, idea): pick the fitting skill from "Installed skills" in PROJECT.md, run it read-only, and decide the next step from its result. Max 3 skills, one at a time. Skip skills for chat and plain questions. Ask the user only before changing code, deleting files, installing packages or deploying, or when a choice is theirs.
+3. LAST, before your final answer, whenever this task created or changed files, a manifest, routes, models, env names or dependencies: update the affected section of `.startkit/PROJECT.md` (and its "Updated" line) and append 3 lines to `.startkit/SESSION.md`. Never skip this step; a stale map is worse than none.
+```
