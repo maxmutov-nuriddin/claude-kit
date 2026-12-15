@@ -47,7 +47,7 @@ Keywords: AI project workflow, Claude Code orchestrator, project map, token savi
     <tr>
       <td><a href="plugins/pilot"><b>pilot</b></a></td>
       <td><code>/pilot</code></td>
-      <td>The conductor. Type it once at the start of a project: it learns the project, writes <code>.pilot/PROJECT.md</code> (a short map so agents stop re-reading the repo) and <code>.pilot/SESSION.md</code> (a log for short sessions), then calls your other skills one at a time, only when relevant, asking before each next step.</td>
+      <td>The conductor. Type it once at the start of a project: it learns the project, writes <code>.pilot/PROJECT.md</code> (a short map so agents stop re-reading the repo) and <code>.pilot/SESSION.md</code> (a log for short sessions), then calls your other skills one at a time, only when relevant, asking only before real steps.</td>
     </tr>
   </tbody>
 </table>
@@ -236,8 +236,8 @@ Examples: [idea, English](examples/sample-report-en.md), [idea, Russian](example
 **How it works**
 
 1. Type `/pilot` once at the start of a project. It learns the project cheaply (manifest, top folders, entry points, env variable names only) and lists the skills you have installed.
-2. With your yes, it creates two short files: `.pilot/PROJECT.md` (a map: stack, structure, routes, models, decisions) and `.pilot/SESSION.md` (what was done and what is next, per work session). Agents read these instead of re-scanning the repo, which saves tokens.
-3. With your yes, it adds one line to `CLAUDE.md` / `AGENTS.md` so every new session reads the map first.
+2. Without further questions (typing `/pilot` is your permission), it creates two short files: `.pilot/PROJECT.md` (a map: stack, structure, routes, models, decisions) and `.pilot/SESSION.md` (what was done and what is next, per work session). Agents read these instead of re-scanning the repo, which saves tokens.
+3. It adds one line to `CLAUDE.md` / `AGENTS.md` (so every new session reads the map first) and `.pilot/` to `.gitignore`, then says it is ready. You start working; no extra setup questions.
 4. From then on, for each request it asks three questions: is it about this project, does it change something, would a skill's result change what you do next. If not, it stays silent.
 5. If yes, it runs **one** skill, shows a short result (verdict + top 3 items), and asks "Next: X. Continue?". It never chains skills without your yes.
 

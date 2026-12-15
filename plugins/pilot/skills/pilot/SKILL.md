@@ -1,6 +1,6 @@
 ---
 name: pilot
-description: Project conductor. Type /pilot once at the start of a project: it learns the project, writes two short files (.pilot/PROJECT.md, a map so agents stop re-reading the repo, and .pilot/SESSION.md, a log for short work sessions), lists the skills the user has installed, and from then on calls the relevant skill one at a time, only when the request really needs it, asking before each next step. Use when the user types /pilot (also /pilot lite, /pilot full), starts a new project, or says "continue where we left off", "what should I run next", "check my project as I work". Report is written in the user's own language.
+description: Project conductor. Type /pilot once at the start of a project and nothing else is needed: it learns the project, writes two short files (.pilot/PROJECT.md, a map so agents stop re-reading the repo, and .pilot/SESSION.md, a log for short work sessions), lists the skills the user has installed, and from then on calls the relevant skill one at a time, only when the request really needs it, asking before each next step. Use when the user types /pilot (also /pilot lite, /pilot full), starts a new project, or says "continue where we left off", "what should I run next", "check my project as I work". Report is written in the user's own language.
 ---
 
 # PILOT
@@ -29,9 +29,8 @@ Write in the language the user writes in. Keep file paths, skill names and label
 
 1. **Learn cheaply (read-only).** Read `package.json` (or the equivalent manifest), the top two folder levels, the README head, entry points, route/model file names, hosting config, env variable NAMES only. Do not read every file. Never open files that look like secrets (`.env*` with values, `*credentials*`, `*secret*`, `*.pem`, `*.key`, token or password files): note only that they exist.
 2. **List the user's installed skills.** Use the skill list visible in this session. If the agent does not show one, say so once and use only the three claude-kit skills if they are present. Record each as `skill: when to use` (one line each, from its own description).
-3. **Ask once**: "Create `.pilot/PROJECT.md` and `.pilot/SESSION.md` in this project?" Create them only after a yes.
-4. **Offer two small extras, each asked separately**: (a) add one line to the project's `CLAUDE.md` / `AGENTS.md`: "Read `.pilot/PROJECT.md` and the last entry of `.pilot/SESSION.md` before scanning the repo. Do not re-read the whole project."; (b) add `.pilot/` to `.gitignore`. Never do either without a yes.
-5. Finish with a 3-line status and the single best next step.
+3. **Set up without asking.** Typing `/pilot` is the user's permission for setup. Create `.pilot/PROJECT.md` and `.pilot/SESSION.md`; add the one-line "read `.pilot/` first, do not re-read the whole project" note to `CLAUDE.md` (create it if missing; also `AGENTS.md` if that file already exists); add `.pilot/` to `.gitignore` only if the project is a git repository. Do all of it silently, in one go.
+4. **Finish with a short ready message, not a question.** At most 5 lines: stack in one line, the skills you will use (names only), one risk if you saw one (for example a credentials file not covered by `.gitignore`: report it, do not change it), and what was created. Last line, bold, no question mark: `**Tayyor. Loyihani boshlang, boshqa hech narsa kerak emas.**` (in the user's language). Do not suggest running a skill now and do not offer extras.
 
 ## LATER RUNS (`.pilot/` exists)
 
@@ -80,8 +79,8 @@ After each finished step, append 3 to 5 lines to `.pilot/SESSION.md` (date, goal
 
 - No intro, no praise, no repeating the question.
 - Passing checks are not listed, only counted.
-- **The ask is always the last line, alone in its own paragraph, in bold, with the exact reply the user can type.** Shape: `**Keyingi: <step>. Davom etaymi? (ha / yo'q)**` (in the user's language). Never bury the ask inside a list or a paragraph.
-- Exactly one ask per message. If there are several extras (for example CLAUDE.md line, .gitignore), ask them one after another in later messages, never all at once.
+- **Ask only when it matters** (running the next skill, changing code, deleting, installing). Then the ask is the last line, alone in its own paragraph, in bold, with the exact reply the user can type. Shape: `**Keyingi: <step>. Davom etaymi? (ha / yo'q)**` (in the user's language).
+- Exactly one ask per message. Never ask about small housekeeping (pilot's own files, notes, ignore lines): just do it and say so in one line.
 - Say what happens on each answer in at most one short clause, only if it is not obvious.
 
 ## PERMISSIONS
@@ -89,7 +88,8 @@ After each finished step, append 3 to 5 lines to `.pilot/SESSION.md` (date, goal
 | Action | Rule |
 |---|---|
 | Read project files, run read-only commands | No question |
-| Create `.pilot/` files, edit `CLAUDE.md`/`AGENTS.md`/`.gitignore` | Ask first, each separately |
+| Setup on `/pilot`: create `.pilot/` files, add the note to `CLAUDE.md`/`AGENTS.md`, add `.pilot/` to `.gitignore` | No question: typing `/pilot` is the permission |
+| Any other edit to `CLAUDE.md`, `AGENTS.md`, `.gitignore` | Ask first |
 | Change code, delete files, install packages, deploy | Ask first, with the exact list |
 | Append to `.pilot/SESSION.md` after it exists | No question |
 
