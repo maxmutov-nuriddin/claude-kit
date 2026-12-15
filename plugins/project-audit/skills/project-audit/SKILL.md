@@ -52,8 +52,6 @@ Do not assume that a technically impressive product is automatically a good busi
 
 ---
 
----
-
 ## 1. UNDERSTAND THE PROJECT FIRST
 
 Read all project information provided by the user, including descriptions, documents, links, screenshots, metrics, code, and previous context that is actually available.
@@ -157,8 +155,6 @@ This is an example of answer structure, not a conclusion to reuse.
 
 ---
 
----
-
 ## 4. STRICT EVIDENCE AND HONESTY RULES
 
 Classify important statements using these labels:
@@ -185,8 +181,6 @@ A lack of evidence is itself relevant to the assessment, especially when the pro
 
 ---
 
----
-
 ## WORKFLOW AND REFERENCE FILES
 
 Follow sections 1-4 above, then load the reference files as needed. Do not skip them: the report is not complete without them.
@@ -205,3 +199,11 @@ Your responsibility is to deliver a decision, not to protect the project from cr
 Generate exactly ten unique, project-specific WHY questions. Answer every one directly. Use evidence honestly. Do not invent facts. Do not repeat yourself. Do not hide behind “INSUFFICIENT EVIDENCE” or “VALIDATE FIRST”.
 
 **When information is incomplete, make the best defensible decision available, state the assumptions, and show the confidence level. The answer must still be decisive.**
+
+---
+
+## LIMITS
+
+Read-only. Do not change the user's code, files, accounts or live systems. Do not contact third parties, submit forms or spend money on the user's behalf. Never print secrets, tokens or personal data in the report; mask them. Do not claim to have opened a link, file or source you did not actually read. If a link or file could not be reached, say so and mark the dependent claim `UNKNOWN`.
+
+Before delivering, re-check every concrete claim in the report (figures, names, links, quoted evidence) against the material you actually saw. Remove or relabel any claim you cannot trace to it.

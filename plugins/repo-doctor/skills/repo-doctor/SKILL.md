@@ -73,6 +73,9 @@ Verdict guide: `HEALTHY` = no FAIL of HIGH, few LOW items. `NEEDS CLEANUP` = no 
 - A real problem outside any check (for example corrupted text encoding) goes to an "Extra findings" line after the tally, not into an unrelated check's result.
 - Linked checks must agree (A3/A4 with A1, C2 with C1, E1/E2 with one shared route inventory). Never give one problem two different results.
 
+### Final verification (before delivering)
+Re-open every `file:line` you cited and confirm it says what the row claims. Confirm the tally matches the rows (all 50 IDs present exactly once, counts add up). Confirm linked checks agree. Any row you cannot trace to evidence becomes `NOT SEEN` or is corrected; never ship a count you did not recompute.
+
 ## INTEGRATION
 
 Standalone: this skill works fully on its own. At the end add exactly one line: "For security and legal checks (secrets, auth, consent, cookies), run `/legal-check`." If the user asks whether the project is worth continuing, point to `/project-audit`.

@@ -170,10 +170,20 @@ Low scores in retention and acquisition partly reflect missing data, not confirm
 
 **If the conditions are not met:** move the app to maintenance mode with a cap of about 2 hours a week, stop ad spend, and either keep the 11 customers or sell it to a micro-acquirer. Reuse the code, the audience, and what you learned for the next project.
 
-## 12. Final verdict
+## 12. Today's move
+
+- **Today (under 2 hours):** Pull the list of your 11 paying customers and send each a short personal message asking for a 15-minute call about why they pay.
+- **Next 7 days:**
+  1. By 2026-12-16: book at least 5 of those calls.
+  2. By 2026-12-18: add a "How did you hear about us?" question to the signup form.
+  3. By 2026-12-21: write one sentence on who the payers are and what job they hire the product for.
+- **Proof metric:** 10 of the 11 payers interviewed by 2027-01-13.
+- **If the number is missed:** Stop new development and move the app to maintenance mode (about 2 hours a week).
+
+## 13. Final verdict
 
 - **FINAL DECISION:** PROCEED WITH CONDITIONS
-- **INVEST MY TIME:** NO
+- **INVEST MY TIME:** NO (starting from zero; continuing is justified only by the 11 existing payers and the cheap 90-day test)
 - **INVEST MY MONEY:** NO
 - **SOLVES AN IMPORTANT PROBLEM:** NO
 - **REALISTIC CUSTOMER DEMAND:** YES

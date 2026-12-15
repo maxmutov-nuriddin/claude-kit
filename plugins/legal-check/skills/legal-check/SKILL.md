@@ -76,6 +76,9 @@ Read `references/checks.md` (it sits in this skill's own folder, `references/che
 
 Close with: "This is a technical audit, not legal advice."
 
+### Final verification (before delivering)
+Re-open every `file:line` and URL you cited and confirm it says what the row claims. Confirm the tally matches the rows (every ID present exactly once, the counts add up to the total). Confirm linked checks agree. Fix or relabel anything that fails; a row you cannot trace to evidence becomes `NOT SEEN`.
+
 ### Rules for a clear, no-hedging report
 - Give a result for every check. If you could not access the evidence, mark `NOT SEEN` and still state your best judgment in one short phrase ("probably MISSING because ..."). Never leave a check without a call.
 - No filler like "may", "possibly", "it depends" in the result cells. Facts only; doubts go into the one-line evidence.

@@ -1,6 +1,6 @@
 {
   "name": "repo-doctor",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Read-only health scan of a JS/TS project: env and config, MongoDB/Mongoose, dead code, dependencies, frontend-backend contract, runtime leftovers. 50 numbered checks, one verdict. Reports in your language.",
   "author": { "name": "Nuriddin Maxmutov" },
   "license": "MIT",

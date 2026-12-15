@@ -3,7 +3,7 @@
 Every check is worded so that HAS = the good state. If the check says "X exists" and X exists, it is HAS; if it is a risk that does not exist, word it as the safe state.
 A check that depends on something absent is `N/A`, never `NOT SEEN` (example: stock images when the site has none).
 
-Each check gets exactly one result: **HAS** (bor) / **MISSING** (yo'q) / **PARTIAL** / **N/A** (project does not need it, give the reason) / **NOT SEEN** (no access; give your best judgment in the verdict anyway).
+Each check gets exactly one result: **HAS** / **MISSING** / **PARTIAL** / **N/A** (project does not need it, give the reason) / **NOT SEEN** (no access; give your best judgment in the verdict anyway).
 Evidence for each: `file:line`, URL, or the exact text/element seen.
 
 ## A. Personal-data consent
@@ -68,7 +68,7 @@ Evidence for each: `file:line`, URL, or the exact text/element seen.
 - F5 Numeric claims (users, results, rankings) are backed by evidence
 - F6 Case studies/client names have client permission
 
-## G. Other risks (include only the ones that fit the project)
+## G. Other risks (every ID is still listed; those that do not fit this project are `N/A` with the reason)
 - G1 Secrets (API keys, bot tokens, passwords) not in frontend code or public repo
 - G2 Forms have server-side validation and rate limiting / anti-abuse
 - G3 Passwords hashed, auth and access control correct, no open admin endpoints
@@ -84,3 +84,10 @@ Evidence for each: `file:line`, URL, or the exact text/element seen.
 - Name the operator's country and the users' countries first.
 - Apply the local personal-data law of those countries; GDPR/ePrivacy only if EU users are targeted; CCPA/CPRA for California users.
 - Cite document, article and official link for each legal claim; if the current text is not verified, say so instead of quoting from memory.
+
+### Uzbekistan (apply when the operator or the users are in Uzbekistan)
+Do not quote article numbers from memory. Open the current text on the official legal portal (lex.uz) and cite the document and date you actually read. If you cannot open it, write "not verified" next to the point.
+- **Personal data law** (the Law "On Personal Data" and its later amendments): check consent and purpose rules, the rights of the data subject, and any requirement to store the personal data of Uzbekistan citizens on servers located in Uzbekistan and any registration or notification duty for databases. This localization point is separate from B10 and G9: B10 asks whether a transfer abroad is disclosed, this asks whether the storage location itself is allowed. Report it under B7/B10 and say which one you applied.
+- **Electronic commerce and consumer protection** (the laws on electronic commerce and on protection of consumer rights): relevant for D2-D9 when the site sells to individuals. Check seller identification, price and return information, and the right to cancel.
+- **Language:** a site aimed at Uzbek users should offer its policy in Uzbek or a language the audience reads (B12). Do not require a specific language by law unless you verified it.
+- Treat all of the above as a technical checklist of what to verify, not as a legal conclusion.

@@ -118,10 +118,20 @@ Conditions, with pass/fail thresholds:
 
 **Don't build yet:** More email clients, a mobile app, team features, or a redesign.
 
-## 12. Final verdict
+## 12. Today's move
+
+- **Today (under 2 hours):** Add a simple weekly-active-user counter to the extension, and email or message the 5 installers you can already identify, asking one question: "What do you use it for?"
+- **Next 7 days:**
+  1. By 2026-12-17: send the same question to the other installers you can reach.
+  2. By 2026-12-19: book 3 calls of 15 minutes each.
+  3. By 2026-12-21: write down, in one page, what each person uses it for.
+- **Proof metric:** At least 3 of the 40 installers describe a specific, repeated use, by 2027-01-04.
+- **If the number is missed:** Reduce scope to maintenance only (about 1 hour a week) and decide on STOP at the week-8 checkpoint.
+
+## 13. Final verdict
 
 - **FINAL DECISION:** PROCEED WITH CONDITIONS
-- **INVEST MY TIME:** NO
+- **INVEST MY TIME:** NO (starting from zero; continuing is justified only because the product already exists and a test costs weekends)
 - **INVEST MY MONEY:** NO
 - **SOLVES AN IMPORTANT PROBLEM:** NO
 - **REALISTIC CUSTOMER DEMAND:** NO

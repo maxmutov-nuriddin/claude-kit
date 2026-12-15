@@ -16,7 +16,7 @@ Install the skill(s) the user asked for. If they did not name one, install all o
 
 1. Clone the repository to a temporary location:
    `git clone --depth 1 https://github.com/maxmutov-nuriddin/claude-kit <temp-dir>`
-2. Copy the skill folder from the table above into **your own user-level skills directory**, so the result is `<skills-dir>/<skill>/SKILL.md`.
+2. Copy the skill folder from the table above into **your own user-level skills directory**, so the result is `<skills-dir>/<skill>/SKILL.md`. If that skill is already installed, delete only that skill's old folder first, then copy, so files removed upstream do not linger.
    - Claude Code: `~/.claude/skills/`
    - Other agents: find the skills directory in your own documentation. Do not guess.
 3. Delete only the temporary clone you created.

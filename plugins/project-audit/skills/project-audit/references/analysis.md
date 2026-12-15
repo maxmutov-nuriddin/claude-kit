@@ -79,6 +79,8 @@ Possible dimensions:
 
 Do not blindly include every dimension. Remove irrelevant ones and add project-specific dimensions when necessary.
 
+This audit judges technical feasibility from what the user provides. It does not scan code. If the project has a JS/TS codebase and a code-level check would change a score, say so and point to `/repo-doctor`; for launch-readiness of a website, point to `/legal-check`.
+
 ### Scoring rules
 
 - **0–2:** Fundamentally weak or absent.

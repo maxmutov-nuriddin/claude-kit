@@ -130,6 +130,8 @@ Write the final report in this order (translate the headings into the report lan
 
 The final verdict must not contradict the detailed analysis. If the evidence is weak, do not disguise that weakness with optimistic language.
 
+**Consistency rule for INVEST MY TIME / INVEST MY MONEY.** These two answers mean "starting from zero today". Past effort is a sunk cost and must not turn a NO into a YES. If the final decision is CONTINUE or PROCEED WITH CONDITIONS but either answer is NO, add one short parenthetical in the same line saying why continuing is still justified (for example, assets already exist and the test is cheap). If the final decision is STOP, neither answer may be YES. Never leave such a contradiction unexplained.
+
 
 ### Required block: TODAY'S MOVE
 

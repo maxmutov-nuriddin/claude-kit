@@ -66,6 +66,7 @@ Install one skill, or all of them, with one command:
 ```bash
 git clone --depth 1 https://github.com/maxmutov-nuriddin/claude-kit /tmp/claude-kit \
   && mkdir -p ~/.claude/skills \
+  && rm -rf ~/.claude/skills/project-audit ~/.claude/skills/legal-check ~/.claude/skills/repo-doctor \
   && cp -R /tmp/claude-kit/plugins/project-audit/skills/project-audit \
            /tmp/claude-kit/plugins/legal-check/skills/legal-check \
            /tmp/claude-kit/plugins/repo-doctor/skills/repo-doctor \
@@ -87,13 +88,13 @@ or just describe what you need in any language, and Claude will pick the skill a
 
 - "Audit my project: ..."
 - "I have a startup idea, is it worth building?"
-- "I finished my app. Review it before I launch."
+- "I finished my app. Is it worth continuing or launching?"
 - "Is my website legal to launch? Check privacy, cookies and consent."
 - "What does my site miss: privacy policy, offer, licenses?"
 - "Scan my project for problems. What is unused? Is my .env.example complete?"
 - "Why does it work locally but not on Render?"
 
-To update, run the same command again.
+To update, run the same command again. It removes the old copy of these three skills first, so files deleted upstream do not linger. (Only want some? Remove the matching names from the `rm` line too.)
 
 ### Claude Code: plugin marketplace (auto-updates)
 
@@ -240,6 +241,8 @@ claude-kit/
 │           ├── SKILL.md              # Core instructions
 │           └── references/           # checks.md (50 checks), scan-recipes.md
 ├── examples/                         # Sample reports
+├── evals/scenarios.md                # Test scenarios and pass criteria for each skill
+├── CHANGELOG.md
 ├── LICENSE
 └── README.md
 ```
