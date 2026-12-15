@@ -47,7 +47,7 @@ Keywords: AI project workflow, Claude Code orchestrator, project map, token savi
     <tr>
       <td><a href="plugins/startkit"><b>startkit</b></a></td>
       <td><code>/startkit</code></td>
-      <td>The conductor. Type it once at the start of a project: it learns the project, writes <code>.startkit/PROJECT.md</code> (a short map so agents stop re-reading the repo) and <code>.startkit/SESSION.md</code> (a log for short sessions), then calls your other skills one at a time, only when relevant, asking only before real steps.</td>
+      <td>The conductor. Type it once at the start of a project: it learns the project, writes <code>.startkit/PROJECT.md</code> (a short map so agents stop re-reading the repo) and <code>.startkit/SESSION.md</code> (a log for short sessions), then calls your other skills one at a time, only when relevant, deciding the next step from each result and asking only when it truly cannot decide.</td>
     </tr>
   </tbody>
 </table>
@@ -60,7 +60,7 @@ Keywords: AI project workflow, Claude Code orchestrator, project map, token savi
 | "My code is written. What breaks at deploy, what is unused?" | `/repo-doctor` |
 | "The site is ready. Can I launch it legally?" | `/legal-check` |
 
-Or type `/startkit` once and let it choose, one skill at a time. A typical order for a finished web project: `/repo-doctor` (fix the code), then `/legal-check` (fix the paperwork), then `/project-audit` (decide what to do next). Each one works fully on its own.
+Or type `/startkit` once and let it choose, one skill at a time, each based on the previous result. A typical order for a finished web project: `/repo-doctor` (fix the code), then `/legal-check` (fix the paperwork), then `/project-audit` (decide what to do next). Each one works fully on its own.
 
 More skills will be added over time. See [Adding a skill](#adding-a-skill).
 
@@ -239,11 +239,11 @@ Examples: [idea, English](examples/sample-report-en.md), [idea, Russian](example
 2. Without further questions (typing `/startkit` is your permission), it creates two short files: `.startkit/PROJECT.md` (a map: stack, structure, routes, models, decisions) and `.startkit/SESSION.md` (what was done and what is next, per work session). Agents read these instead of re-scanning the repo, which saves tokens.
 3. It adds one line to `CLAUDE.md` / `AGENTS.md` (so every new session reads the map first) and `.startkit/` to `.gitignore`, then says it is ready. You start working; no extra setup questions.
 4. From then on, for each request it asks three questions: is it about this project, does it change something, would a skill's result change what you do next. If not, it stays silent.
-5. If yes, it runs **one** skill, shows a short result (verdict + top 3 items), and asks "Next: X. Continue?". It never chains skills without your yes.
+5. If yes, it runs **one** skill, reads the result, and decides the next step itself (up to 3 read-only skills per request, one after another). You get one combined report. It asks only when the next step changes code, when a choice is yours (not the project's), or when a fact is missing.
 
 **Commands:** `/startkit` is the only one you need. `/startkit lite` (lowest token use) and `/startkit full` (complete checks) are optional.
 
-**What it never does:** run skills in parallel, change code or delete files without asking, store secret values, or claim to watch your project in the background by itself. Automatic reminders come from the `CLAUDE.md` line (any agent) or optional hooks (Claude Code plugin install).
+**What it never does:** run skills in parallel, change code or delete files without asking, start a fix on its own, store secret values, or claim to watch your project in the background by itself. Automatic reminders come from the `CLAUDE.md` line (any agent) or optional hooks (Claude Code plugin install).
 
 **Why it is different:** it spends tokens only where a skill changes the outcome, keeps results short, and remembers the project between short sessions.
 

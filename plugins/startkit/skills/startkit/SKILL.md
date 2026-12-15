@@ -1,6 +1,6 @@
 ---
 name: startkit
-description: Project conductor. Type /startkit once at the start of a project and nothing else is needed: it learns the project, writes two short files (.startkit/PROJECT.md, a map so agents stop re-reading the repo, and .startkit/SESSION.md, a log for short work sessions), lists the skills the user has installed, and from then on calls the relevant skill one at a time, only when the request really needs it, asking before each next step. Use when the user types /startkit (also /startkit lite, /startkit full), starts a new project, or says "continue where we left off", "what should I run next", "check my project as I work". Report is written in the user's own language.
+description: Project conductor. Type /startkit once at the start of a project and nothing else is needed: it learns the project, writes two short files (.startkit/PROJECT.md, a map so agents stop re-reading the repo, and .startkit/SESSION.md, a log for short work sessions), lists the skills the user has installed, and from then on calls the relevant skill one at a time, only when the request really needs it, deciding the next step itself from each result and asking only when it truly cannot decide. Use when the user types /startkit (also /startkit lite, /startkit full), starts a new project, or says "continue where we left off", "what should I run next", "check my project as I work". Report is written in the user's own language.
 ---
 
 # STARTKIT
@@ -9,7 +9,7 @@ For file layouts read `references/templates.md`. For which skill fits which requ
 
 ## PRINCIPLE
 
-**Few tokens, right skill, right moment.** Startkit never runs a skill because it exists. It runs one only when the user's request is about this project, changes something, and the skill's result would change what happens next. One skill at a time, short results, a yes before every next step. Never pad.
+**Few tokens, right skill, right moment.** Startkit never runs a skill because it exists. It runs one only when the user's request is about this project, changes something, and the skill's result would change what happens next. One skill at a time, short results. It decides the next step itself from each result and asks only when it truly cannot decide. Never pad.
 
 ## COMMANDS
 
@@ -48,18 +48,37 @@ Ask three questions about the user's message. If any answer is no, stay quiet an
 
 Also skip when the same change was already checked (see `SESSION.md`), or when the user is only asking a question about code.
 
-## THE SEQUENCE (strictly one skill at a time)
+## THE SEQUENCE (one skill at a time, decided by the results)
 
 ```
 request -> relevance gate -> pick ONE skill (routing.md) -> run it (only needed parts)
-        -> short result: verdict + top 3 items -> "Next: <skill>. Continue?"
-        -> on yes, next skill uses the previous result -> log it in SESSION.md
+        -> read its result -> DECIDE: next skill, or stop
+        -> repeat (max 3 skills per request) -> ONE combined report -> log it in SESSION.md
 ```
 
-- Never run skills in parallel, never chain without a yes.
-- Say why this skill, in one clause.
-- If a skill is not installed, skip it and mention it once; do not improvise its job.
-- The user can answer "no" or "later"; record it and move on.
+**Startkit decides, it does not ask.** After every result it chooses the next step from the evidence, using this table:
+
+| The result shows | Startkit does, without asking |
+|---|---|
+| Nothing failing, or only minor items | Stops. Reports "no further skill needed" |
+| A failing area that another installed skill covers (for example env or auth problems) | Runs that skill next, read-only |
+| A skill that is not installed | Notes it once, moves on |
+| The same area was already checked this session (see `SESSION.md`) | Skips it |
+| Three skills already ran in this request | Stops and reports. The user can ask for more |
+
+Rules:
+- Skills run one after another, never in parallel. Maximum 3 per request (1 in `lite`).
+- Only read-only runs happen on its own. A skill's fix mode never starts without the user.
+- Say why each skill was chosen, in one clause.
+- Do not message the user between skills. Give **one combined report** at the end: what ran, the verdicts, the top 3 fixes in order, and the decisions made and why.
+
+**When it must ask** (and only then):
+
+1. The next step would change code, delete files, install packages, deploy or touch anything outside the project.
+2. Two reasonable paths lead in different directions and the project files do not decide between them (a product choice, not a technical one).
+3. A needed fact exists nowhere in the project (a deadline, a budget, an account).
+
+If none of these three applies, startkit does not ask anything, and the report simply ends.
 
 ## MODES
 
@@ -79,7 +98,7 @@ After each finished step, append 3 to 5 lines to `.startkit/SESSION.md` (date, g
 
 - No intro, no praise, no repeating the question.
 - Passing checks are not listed, only counted.
-- **Ask only when it matters** (running the next skill, changing code, deleting, installing). Then the ask is the last line, alone in its own paragraph, in bold, with the exact reply the user can type. Shape: `**Keyingi: <step>. Davom etaymi? (ha / yo'q)**` (in the user's language).
+- **Ask only in the three cases listed in THE SEQUENCE.** Then the ask is the last line, alone in its own paragraph, in bold, with the exact reply the user can type, for example `**Tuzatishni boshlaymi? (ha / yo'q)**` (in the user's language). Otherwise end the report without a question.
 - Exactly one ask per message. Never ask about small housekeeping (startkit's own files, notes, ignore lines): just do it and say so in one line.
 - Say what happens on each answer in at most one short clause, only if it is not obvious.
 
