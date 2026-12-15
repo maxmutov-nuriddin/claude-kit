@@ -18,8 +18,11 @@ For file layouts read `references/templates.md`. For which skill fits which requ
 | `/startkit` | First time in a project: set up. Every later time: read the two files, show a 3-line status, continue. |
 | `/startkit lite` | Lowest-cost mode (see MODES). |
 | `/startkit full` | Complete checks, only when the user asks. |
+| `/startkit stop` | Turn startkit off (see STOP). Only this exact form stops it. |
 
 No other commands. Everything else happens by itself after setup.
+
+The argument decides: exactly `stop` (any letter case, nothing else) means stop. Any other text after `/startkit`, even if it contains the word stop ("stop qilsam nima bo'ladi", "stopni tushuntir"), is a normal request or a question: answer it, explain what stop does if asked, and do **not** stop.
 
 ## LANGUAGE
 
@@ -38,6 +41,7 @@ Write in the language the user writes in. Keep file paths, skill names and label
 
 ## LATER RUNS (`.startkit/` exists)
 
+0. If `.startkit/STOPPED` exists and the argument is not `stop`, follow the resume rule in STOP before anything else.
 1. Read `.startkit/PROJECT.md` and the last entry of `.startkit/SESSION.md`. Do not scan the repo.
 2. Compare the commit hash and date stored in `PROJECT.md` with `git rev-parse --short HEAD`. If the folder is not a git repository, store `no-git` instead of a hash and compare the top-level file list and the manifest's modified date; if they differ, refresh the affected sections. If they differ, refresh only the sections whose files changed (`git diff --name-only <stored>..HEAD`), and update the hash. Never rebuild the whole map.
 3. If `CLAUDE.md` still holds an older, shorter startkit note, replace it with the current one from `references/templates.md`.
@@ -84,6 +88,18 @@ Rules:
 3. A needed fact exists nowhere in the project (a deadline, a budget, an account).
 
 If none of these three applies, startkit does not ask anything, and the report simply ends.
+
+## STOP (only the exact `/startkit stop`)
+
+Typing `/startkit stop` is the user's permission; do not ask. Do these in this order (the order matters, so the hooks go quiet first):
+
+1. Create the empty flag file `.startkit/STOPPED`, and overwrite `.startkit/hook.sh` with the current `scripts/hook.sh` from this skill's folder (it exits at once when the flag exists). From this moment the hooks do nothing and never ask for a map refresh.
+2. Remove the `## Startkit` block from `CLAUDE.md` (and `AGENTS.md` if startkit added it there). Keep every other line.
+3. Remove only startkit's two entries (the ones whose command contains `.startkit/hook.sh`) from `.claude/settings.local.json`, keeping every other key; delete the file only if it becomes empty. If the write is refused, do not insist: the hooks are already inert because of the flag. Say in one line that the two entries can be deleted by hand if the user wants them gone.
+4. Keep `.startkit/PROJECT.md` and `SESSION.md` untouched so nothing is lost.
+5. Run no skills and do not refresh the map. Reply in at most 4 lines: what was turned off, that the map and log were kept, and that plain `/startkit` turns it on again.
+
+While `.startkit/STOPPED` exists startkit is off: it does not route skills and does not refresh the map. A plain `/startkit` (no argument) turns it back on: delete the flag, re-add the hooks and the `CLAUDE.md` note exactly as in FIRST RUN steps 3 and 4, refresh the changed parts of the map, and say so in one line.
 
 ## MODES
 

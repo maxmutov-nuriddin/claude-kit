@@ -5,6 +5,7 @@ mode="$1"
 root="${CLAUDE_PROJECT_DIR:-$(pwd)}"
 map="$root/.startkit/PROJECT.md"
 [ -f "$map" ] || exit 0
+[ -f "$root/.startkit/STOPPED" ] && exit 0
 input=$(cat)
 
 case "$mode" in

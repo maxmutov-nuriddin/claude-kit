@@ -241,7 +241,7 @@ Examples: [idea, English](examples/sample-report-en.md), [idea, Russian](example
 4. From then on, for each request it asks three questions: is it about this project, does it change something, would a skill's result change what you do next. If not, it stays silent.
 5. If yes, it runs **one** skill, reads the result, and decides the next step itself (up to 3 read-only skills per request, one after another). You get one combined report. It asks only when the next step changes code, when a choice is yours (not the project's), or when a fact is missing.
 
-**Commands:** `/startkit` is the only one you need. `/startkit lite` (lowest token use) and `/startkit full` (complete checks) are optional.
+**Commands:** `/startkit` is the only one you need. `/startkit lite` (lowest token use) and `/startkit full` (complete checks) are optional. `/startkit stop` turns it off: only that exact form stops it, and anything else after `/startkit` (even a question that contains the word stop) is treated as a normal request. Stopping removes the hooks and the `CLAUDE.md` note and keeps your map and log; a plain `/startkit` turns it back on.
 
 **What it never does:** run skills in parallel, change code or delete files without asking, start a fix on its own, store secret values, or claim to watch your project in the background by itself. Automatic reminders come from the two hooks it adds in Claude Code, or from the `CLAUDE.md` note on other agents (best effort).
 
