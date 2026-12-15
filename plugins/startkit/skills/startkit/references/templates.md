@@ -2,11 +2,11 @@
 
 Keep both files short. They exist so an agent can skip re-reading the repo.
 
-## .kit/PROJECT.md (target: 100 to 150 lines)
+## .startkit/PROJECT.md (target: 100 to 150 lines)
 
 ```markdown
 # PROJECT MAP
-Updated: <date> | commit: <short hash> | written by kit
+Updated: <date> | commit: <short hash> | written by startkit
 
 ## What it is
 One or two lines: purpose, users, stage (idea / building / launched).
@@ -32,7 +32,7 @@ Languages, frameworks, database, hosting, Node/runtime version.
 Short list from earlier checks (link to SESSION.md entries).
 ```
 
-## .kit/SESSION.md (last 5 entries in full)
+## .startkit/SESSION.md (last 5 entries in full)
 
 ```markdown
 # SESSION LOG

@@ -12,7 +12,7 @@ A growing kit of practical, open-source skills for AI coding agents. Each skill 
 - **Is my website safe to launch?** `legal-check` runs a numbered 60-check list on a site or web product (consent, privacy policy, cookies, terms and seller details, licenses, reviews), marks every check HAS or MISSING with evidence, and gives one verdict plus the first 3 fixes.
 - **Is my code clean and ready to deploy?** `repo-doctor` scans a JS/TS project with 50 numbered checks (env and config, MongoDB/Mongoose, dead code, dependencies, frontend-backend contract, leftovers), shows `file:line` evidence, and gives one verdict plus the first 3 fixes.
 
-- **Who runs them for me?** `kit` is the conductor. Type `/kit` once at the start of a project: it writes a short project map and a session log, then calls the other skills one at a time, only when your request really needs them.
+- **Who runs them for me?** `startkit` is the conductor. Type `/startkit` once at the start of a project: it writes a short project map and a session log, then calls the other skills one at a time, only when your request really needs them.
 
 All of them work in Claude Code and in other AI coding agents that read the Agent Skills format, and all reply in your language.
 
@@ -45,9 +45,9 @@ Keywords: AI project workflow, Claude Code orchestrator, project map, token savi
       <td>Read-only health scan of a JS/TS project: env and config, MongoDB/Mongoose, dead code, dependencies, frontend-backend contract, runtime leftovers. 50 numbered checks with <code>file:line</code> evidence, then one verdict: HEALTHY, NEEDS CLEANUP, or AT RISK. Replies in your language.</td>
     </tr>
     <tr>
-      <td><a href="plugins/kit"><b>kit</b></a></td>
-      <td><code>/kit</code></td>
-      <td>The conductor. Type it once at the start of a project: it learns the project, writes <code>.kit/PROJECT.md</code> (a short map so agents stop re-reading the repo) and <code>.kit/SESSION.md</code> (a log for short sessions), then calls your other skills one at a time, only when relevant, asking only before real steps.</td>
+      <td><a href="plugins/startkit"><b>startkit</b></a></td>
+      <td><code>/startkit</code></td>
+      <td>The conductor. Type it once at the start of a project: it learns the project, writes <code>.startkit/PROJECT.md</code> (a short map so agents stop re-reading the repo) and <code>.startkit/SESSION.md</code> (a log for short sessions), then calls your other skills one at a time, only when relevant, asking only before real steps.</td>
     </tr>
   </tbody>
 </table>
@@ -60,7 +60,7 @@ Keywords: AI project workflow, Claude Code orchestrator, project map, token savi
 | "My code is written. What breaks at deploy, what is unused?" | `/repo-doctor` |
 | "The site is ready. Can I launch it legally?" | `/legal-check` |
 
-Or type `/kit` once and let it choose, one skill at a time. A typical order for a finished web project: `/repo-doctor` (fix the code), then `/legal-check` (fix the paperwork), then `/project-audit` (decide what to do next). Each one works fully on its own.
+Or type `/startkit` once and let it choose, one skill at a time. A typical order for a finished web project: `/repo-doctor` (fix the code), then `/legal-check` (fix the paperwork), then `/project-audit` (decide what to do next). Each one works fully on its own.
 
 More skills will be added over time. See [Adding a skill](#adding-a-skill).
 
@@ -77,7 +77,7 @@ git clone --depth 1 https://github.com/maxmutov-nuriddin/claude-kit /tmp/claude-
   && cp -R /tmp/claude-kit/plugins/project-audit/skills/project-audit \
            /tmp/claude-kit/plugins/legal-check/skills/legal-check \
            /tmp/claude-kit/plugins/repo-doctor/skills/repo-doctor \
-           /tmp/claude-kit/plugins/kit/skills/kit \
+           /tmp/claude-kit/plugins/startkit/skills/startkit \
            ~/.claude/skills/ \
   && rm -rf /tmp/claude-kit
 ```
@@ -90,7 +90,7 @@ Restart Claude Code, then run:
 /project-audit I have an idea: a Telegram bot that reminds freelancers to invoice clients.
 /legal-check https://your-site.com
 /repo-doctor
-/kit
+/startkit
 ```
 
 or just describe what you need in any language, and Claude will pick the skill automatically:
@@ -112,7 +112,7 @@ To update, run the same command again. It removes the old copy of these three sk
 /plugin install project-audit@claude-kit
 /plugin install legal-check@claude-kit
 /plugin install repo-doctor@claude-kit
-/plugin install kit@claude-kit
+/plugin install startkit@claude-kit
 ```
 
 Plugin skills carry a namespace (`repo-doctor:repo-doctor`). For short commands like `/repo-doctor`, use the copy install above.
@@ -229,19 +229,19 @@ Examples: [idea, English](examples/sample-report-en.md), [idea, Russian](example
 
 **Why it is different:** it does not lint or audit packages for CVEs. It finds the problems you meet at deploy time: a missing env name, an unindexed query, a route the frontend calls with the wrong method, code nobody uses. Security and legal risks go to `/legal-check`.
 
-## kit
+## startkit
 
 *Who runs the other skills, and when?*
 
 **How it works**
 
-1. Type `/kit` once at the start of a project. It learns the project cheaply (manifest, top folders, entry points, env variable names only) and lists the skills you have installed.
-2. Without further questions (typing `/kit` is your permission), it creates two short files: `.kit/PROJECT.md` (a map: stack, structure, routes, models, decisions) and `.kit/SESSION.md` (what was done and what is next, per work session). Agents read these instead of re-scanning the repo, which saves tokens.
-3. It adds one line to `CLAUDE.md` / `AGENTS.md` (so every new session reads the map first) and `.kit/` to `.gitignore`, then says it is ready. You start working; no extra setup questions.
+1. Type `/startkit` once at the start of a project. It learns the project cheaply (manifest, top folders, entry points, env variable names only) and lists the skills you have installed.
+2. Without further questions (typing `/startkit` is your permission), it creates two short files: `.startkit/PROJECT.md` (a map: stack, structure, routes, models, decisions) and `.startkit/SESSION.md` (what was done and what is next, per work session). Agents read these instead of re-scanning the repo, which saves tokens.
+3. It adds one line to `CLAUDE.md` / `AGENTS.md` (so every new session reads the map first) and `.startkit/` to `.gitignore`, then says it is ready. You start working; no extra setup questions.
 4. From then on, for each request it asks three questions: is it about this project, does it change something, would a skill's result change what you do next. If not, it stays silent.
 5. If yes, it runs **one** skill, shows a short result (verdict + top 3 items), and asks "Next: X. Continue?". It never chains skills without your yes.
 
-**Commands:** `/kit` is the only one you need. `/kit lite` (lowest token use) and `/kit full` (complete checks) are optional.
+**Commands:** `/startkit` is the only one you need. `/startkit lite` (lowest token use) and `/startkit full` (complete checks) are optional.
 
 **What it never does:** run skills in parallel, change code or delete files without asking, store secret values, or claim to watch your project in the background by itself. Automatic reminders come from the `CLAUDE.md` line (any agent) or optional hooks (Claude Code plugin install).
 
@@ -268,9 +268,9 @@ claude-kit/
 │   │   └── skills/repo-doctor/
 │   │       ├── SKILL.md              # Core instructions
 │   │       └── references/           # checks.md (50 checks), scan-recipes.md
-│   └── kit/
+│   └── startkit/
 │       ├── .claude-plugin/plugin.json
-│       └── skills/kit/
+│       └── skills/startkit/
 │           ├── SKILL.md              # Core instructions
 │           └── references/           # templates.md (the two files), routing.md
 ├── examples/                         # Sample reports

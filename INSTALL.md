@@ -9,7 +9,7 @@ This file is for an AI coding agent that was given the link to this repository a
 | `project-audit` | `plugins/project-audit/skills/project-audit` | `/project-audit` |
 | `legal-check` | `plugins/legal-check/skills/legal-check` | `/legal-check` |
 | `repo-doctor` | `plugins/repo-doctor/skills/repo-doctor` | `/repo-doctor` |
-| `kit` | `plugins/kit/skills/kit` | `/kit` |
+| `startkit` | `plugins/startkit/skills/startkit` | `/startkit` |
 
 Install the skill(s) the user asked for. If they did not name one, install all of them.
 
@@ -21,7 +21,7 @@ Install the skill(s) the user asked for. If they did not name one, install all o
    - Claude Code: `~/.claude/skills/`
    - Other agents: find the skills directory in your own documentation. Do not guess.
 3. Delete only the temporary clone you created.
-4. Tell the user to restart the agent, then confirm that each installed skill is available (in Claude Code: `/project-audit`, `/legal-check`, `/repo-doctor`, `/kit`).
+4. Tell the user to restart the agent, then confirm that each installed skill is available (in Claude Code: `/project-audit`, `/legal-check`, `/repo-doctor`, `/startkit`).
 
 ## Rules
 
