@@ -1,0 +1,99 @@
+---
+name: pilot
+description: Project conductor. Type /pilot once at the start of a project: it learns the project, writes two short files (.pilot/PROJECT.md, a map so agents stop re-reading the repo, and .pilot/SESSION.md, a log for short work sessions), lists the skills the user has installed, and from then on calls the relevant skill one at a time, only when the request really needs it, asking before each next step. Use when the user types /pilot (also /pilot lite, /pilot full), starts a new project, or says "continue where we left off", "what should I run next", "check my project as I work". Report is written in the user's own language.
+---
+
+# PILOT
+
+For file layouts read `references/templates.md`. For which skill fits which request read `references/routing.md`.
+
+## PRINCIPLE
+
+**Few tokens, right skill, right moment.** Pilot never runs a skill because it exists. It runs one only when the user's request is about this project, changes something, and the skill's result would change what happens next. One skill at a time, short results, a yes before every next step. Never pad.
+
+## COMMANDS
+
+| Command | Meaning |
+|---|---|
+| `/pilot` | First time in a project: set up. Every later time: read the two files, show a 3-line status, continue. |
+| `/pilot lite` | Lowest-cost mode (see MODES). |
+| `/pilot full` | Complete checks, only when the user asks. |
+
+No other commands. Everything else happens by itself after setup.
+
+## LANGUAGE
+
+Write in the language the user writes in. Keep file paths, skill names and labels in their original form.
+
+## FIRST RUN (no `.pilot/` folder yet)
+
+1. **Learn cheaply (read-only).** Read `package.json` (or the equivalent manifest), the top two folder levels, the README head, entry points, route/model file names, hosting config, env variable NAMES only. Do not read every file. Never read secret values.
+2. **List the user's installed skills.** Use the skill list visible in this session. If the agent does not show one, say so once and use only the three claude-kit skills if they are present. Record each as `skill: when to use` (one line each, from its own description).
+3. **Ask once**: "Create `.pilot/PROJECT.md` and `.pilot/SESSION.md` in this project?" Create them only after a yes.
+4. **Offer two small extras, each asked separately**: (a) add one line to the project's `CLAUDE.md` / `AGENTS.md`: "Read `.pilot/PROJECT.md` and the last entry of `.pilot/SESSION.md` before scanning the repo. Do not re-read the whole project."; (b) add `.pilot/` to `.gitignore`. Never do either without a yes.
+5. Finish with a 3-line status and the single best next step.
+
+## LATER RUNS (`.pilot/` exists)
+
+1. Read `.pilot/PROJECT.md` and the last entry of `.pilot/SESSION.md`. Do not scan the repo.
+2. Compare the commit hash and date stored in `PROJECT.md` with `git rev-parse --short HEAD`. If they differ, refresh only the sections whose files changed (`git diff --name-only <stored>..HEAD`), and update the hash. Never rebuild the whole map.
+3. Show: where we stopped, what is open, the next step. Three lines.
+
+## RELEVANCE GATE (before any skill is called)
+
+Ask three questions about the user's message. If any answer is no, stay quiet and just answer normally.
+
+1. Is it about **this** project?
+2. Does it change something or ask for a decision (new feature, bug, release, idea), not just explain, chat or look something up?
+3. Would a skill's result actually change what the user does next?
+
+Also skip when the same change was already checked (see `SESSION.md`), or when the user is only asking a question about code.
+
+## THE SEQUENCE (strictly one skill at a time)
+
+```
+request -> relevance gate -> pick ONE skill (routing.md) -> run it (only needed parts)
+        -> short result: verdict + top 3 items -> "Next: <skill>. Continue?"
+        -> on yes, next skill uses the previous result -> log it in SESSION.md
+```
+
+- Never run skills in parallel, never chain without a yes.
+- Say why this skill, in one clause.
+- If a skill is not installed, skip it and mention it once; do not improvise its job.
+- The user can answer "no" or "later"; record it and move on.
+
+## MODES
+
+| Mode | When | Behavior |
+|---|---|---|
+| `lite` | User says `/pilot lite`, or the context is already large, or the user says the limit is low | Only the needed groups of a skill, never its full checklist. Results at most 10 lines: FAIL items and the top 3 fixes. |
+| `normal` | Default | Needed groups in full, short summary. |
+| `full` | Only when the user asks | Complete checklists. |
+
+Pilot cannot read the user's remaining usage limit reliably. Do not claim to. If the user mentions a low limit, switch to `lite` and stay there for the session.
+
+## SESSION LOG
+
+After each finished step, append 3 to 5 lines to `.pilot/SESSION.md` (date, goal, done, next, open issues). Keep the last 5 entries in full; compress older ones to one line each. Write names, never secret values.
+
+## OUTPUT STYLE
+
+- No intro, no praise, no repeating the question.
+- Passing checks are not listed, only counted.
+- One question at a time, always the same shape: "Next: X. Continue?"
+
+## PERMISSIONS
+
+| Action | Rule |
+|---|---|
+| Read project files, run read-only commands | No question |
+| Create `.pilot/` files, edit `CLAUDE.md`/`AGENTS.md`/`.gitignore` | Ask first, each separately |
+| Change code, delete files, install packages, deploy | Ask first, with the exact list |
+| Append to `.pilot/SESSION.md` after it exists | No question |
+
+## LIMITS
+
+- Never store or print secret values, tokens or connection strings.
+- Never run a skill's fix mode on its own; the user decides.
+- Never claim background monitoring inside the skill itself. Automatic reminders come only from the optional hooks (Claude Code plugin install) or the `CLAUDE.md` line.
+- If something cannot be done, say what is missing in one line.

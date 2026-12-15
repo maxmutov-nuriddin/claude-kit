@@ -6,15 +6,17 @@
 
 A growing kit of practical, open-source skills for AI coding agents. Each skill is a standalone plugin built on the open [Agent Skills](https://agentskills.io) format: install only what you need.
 
-**Three free skills, three questions every builder faces.**
+**Four free skills: three questions every builder faces, and one conductor.**
 
 - **Is this idea or project worth my time?** `project-audit` audits an idea, a project in progress, or a finished product with 10 skeptical WHY questions, then gives one decisive verdict. No flattery: it checks evidence, market demand, risks, and the next concrete step.
 - **Is my website safe to launch?** `legal-check` runs a numbered 60-check list on a site or web product (consent, privacy policy, cookies, terms and seller details, licenses, reviews), marks every check HAS or MISSING with evidence, and gives one verdict plus the first 3 fixes.
 - **Is my code clean and ready to deploy?** `repo-doctor` scans a JS/TS project with 50 numbered checks (env and config, MongoDB/Mongoose, dead code, dependencies, frontend-backend contract, leftovers), shows `file:line` evidence, and gives one verdict plus the first 3 fixes.
 
-All three work in Claude Code and in other AI coding agents that read the Agent Skills format, and all reply in your language.
+- **Who runs them for me?** `pilot` is the conductor. Type `/pilot` once at the start of a project: it writes a short project map and a session log, then calls the other skills one at a time, only when your request really needs them.
 
-Keywords: repo doctor, code health check, dead code finder, .env audit, Mongoose audit, unused dependencies, legal check, website compliance audit, privacy policy check, cookie consent check, GDPR website audit, project audit, startup idea validation, idea validation with AI, Claude Code skill, Claude skills, Agent Skills, SKILL.md, product audit, 10 WHY method, go/no-go decision, indie hacker, side project.
+All of them work in Claude Code and in other AI coding agents that read the Agent Skills format, and all reply in your language.
+
+Keywords: AI project workflow, Claude Code orchestrator, project map, token saving, repo doctor, code health check, dead code finder, .env audit, Mongoose audit, unused dependencies, legal check, website compliance audit, privacy policy check, cookie consent check, GDPR website audit, project audit, startup idea validation, idea validation with AI, Claude Code skill, Claude skills, Agent Skills, SKILL.md, product audit, 10 WHY method, go/no-go decision, indie hacker, side project.
 
 ## Skills
 
@@ -42,6 +44,11 @@ Keywords: repo doctor, code health check, dead code finder, .env audit, Mongoose
       <td><code>/repo-doctor</code></td>
       <td>Read-only health scan of a JS/TS project: env and config, MongoDB/Mongoose, dead code, dependencies, frontend-backend contract, runtime leftovers. 50 numbered checks with <code>file:line</code> evidence, then one verdict: HEALTHY, NEEDS CLEANUP, or AT RISK. Replies in your language.</td>
     </tr>
+    <tr>
+      <td><a href="plugins/pilot"><b>pilot</b></a></td>
+      <td><code>/pilot</code></td>
+      <td>The conductor. Type it once at the start of a project: it learns the project, writes <code>.pilot/PROJECT.md</code> (a short map so agents stop re-reading the repo) and <code>.pilot/SESSION.md</code> (a log for short sessions), then calls your other skills one at a time, only when relevant, asking before each next step.</td>
+    </tr>
   </tbody>
 </table>
 
@@ -53,7 +60,7 @@ Keywords: repo doctor, code health check, dead code finder, .env audit, Mongoose
 | "My code is written. What breaks at deploy, what is unused?" | `/repo-doctor` |
 | "The site is ready. Can I launch it legally?" | `/legal-check` |
 
-A typical order for a finished web project: `/repo-doctor` (fix the code), then `/legal-check` (fix the paperwork), then `/project-audit` (decide what to do next). Each one works fully on its own.
+Or type `/pilot` once and let it choose, one skill at a time. A typical order for a finished web project: `/repo-doctor` (fix the code), then `/legal-check` (fix the paperwork), then `/project-audit` (decide what to do next). Each one works fully on its own.
 
 More skills will be added over time. See [Adding a skill](#adding-a-skill).
 
@@ -70,6 +77,7 @@ git clone --depth 1 https://github.com/maxmutov-nuriddin/claude-kit /tmp/claude-
   && cp -R /tmp/claude-kit/plugins/project-audit/skills/project-audit \
            /tmp/claude-kit/plugins/legal-check/skills/legal-check \
            /tmp/claude-kit/plugins/repo-doctor/skills/repo-doctor \
+           /tmp/claude-kit/plugins/pilot/skills/pilot \
            ~/.claude/skills/ \
   && rm -rf /tmp/claude-kit
 ```
@@ -82,6 +90,7 @@ Restart Claude Code, then run:
 /project-audit I have an idea: a Telegram bot that reminds freelancers to invoice clients.
 /legal-check https://your-site.com
 /repo-doctor
+/pilot
 ```
 
 or just describe what you need in any language, and Claude will pick the skill automatically:
@@ -103,6 +112,7 @@ To update, run the same command again. It removes the old copy of these three sk
 /plugin install project-audit@claude-kit
 /plugin install legal-check@claude-kit
 /plugin install repo-doctor@claude-kit
+/plugin install pilot@claude-kit
 ```
 
 Plugin skills carry a namespace (`repo-doctor:repo-doctor`). For short commands like `/repo-doctor`, use the copy install above.
@@ -219,6 +229,24 @@ Examples: [idea, English](examples/sample-report-en.md), [idea, Russian](example
 
 **Why it is different:** it does not lint or audit packages for CVEs. It finds the problems you meet at deploy time: a missing env name, an unindexed query, a route the frontend calls with the wrong method, code nobody uses. Security and legal risks go to `/legal-check`.
 
+## pilot
+
+*Who runs the other skills, and when?*
+
+**How it works**
+
+1. Type `/pilot` once at the start of a project. It learns the project cheaply (manifest, top folders, entry points, env variable names only) and lists the skills you have installed.
+2. With your yes, it creates two short files: `.pilot/PROJECT.md` (a map: stack, structure, routes, models, decisions) and `.pilot/SESSION.md` (what was done and what is next, per work session). Agents read these instead of re-scanning the repo, which saves tokens.
+3. With your yes, it adds one line to `CLAUDE.md` / `AGENTS.md` so every new session reads the map first.
+4. From then on, for each request it asks three questions: is it about this project, does it change something, would a skill's result change what you do next. If not, it stays silent.
+5. If yes, it runs **one** skill, shows a short result (verdict + top 3 items), and asks "Next: X. Continue?". It never chains skills without your yes.
+
+**Commands:** `/pilot` is the only one you need. `/pilot lite` (lowest token use) and `/pilot full` (complete checks) are optional.
+
+**What it never does:** run skills in parallel, change code or delete files without asking, store secret values, or claim to watch your project in the background by itself. Automatic reminders come from the `CLAUDE.md` line (any agent) or optional hooks (Claude Code plugin install).
+
+**Why it is different:** it spends tokens only where a skill changes the outcome, keeps results short, and remembers the project between short sessions.
+
 ## Repository structure
 
 ```
@@ -235,11 +263,16 @@ claude-kit/
 │   │   └── skills/legal-check/
 │   │       ├── SKILL.md              # Core instructions
 │   │       └── references/checks.md  # The 60-check master list
-│   └── repo-doctor/
+│   ├── repo-doctor/
+│   │   ├── .claude-plugin/plugin.json
+│   │   └── skills/repo-doctor/
+│   │       ├── SKILL.md              # Core instructions
+│   │       └── references/           # checks.md (50 checks), scan-recipes.md
+│   └── pilot/
 │       ├── .claude-plugin/plugin.json
-│       └── skills/repo-doctor/
+│       └── skills/pilot/
 │           ├── SKILL.md              # Core instructions
-│           └── references/           # checks.md (50 checks), scan-recipes.md
+│           └── references/           # templates.md (the two files), routing.md
 ├── examples/                         # Sample reports
 ├── evals/scenarios.md                # Test scenarios and pass criteria for each skill
 ├── CHANGELOG.md
