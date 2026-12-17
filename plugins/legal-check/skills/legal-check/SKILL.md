@@ -36,9 +36,11 @@ Go through these six areas and give each its own decision for this project.
 | 3 | **Cookies and trackers** | Analytics, pixels, ad or social SDKs, non-essential cookies/storage | Which run, who sets them, do they fire **before** consent, can the user refuse as easily as accept? No trackers means no banner needed. |
 | 4 | **Terms/offer and seller details** | Payments, orders, subscriptions, paid services, or a business operating the site | Terms, price, refund/cancel rules, where terms are accepted, operator identity and contacts required by local law. |
 | 5 | **Licenses** | Third-party images, fonts, icons, video, music, text, code, logos | Is there a source or license for each? Are attribution and use limits met? Missing proof = `NOT SEEN`, never "stolen". |
-| 6 | **Reviews and claims** | Testimonials, ratings, client logos, results or statistics | Are they real, permitted, sourced? Signs of fake/duplicate reviews? Are numeric claims backed? Unprovable = `NOT SEEN`, never "fake". |
+| 6 | **Reviews and claims** | Testimonials, ratings, client logos, results or statistics, strong wording ("best", "guaranteed") | Are they real, permitted, sourced? Signs of fake/duplicate reviews? Are numeric claims and strong words backed? Unprovable = `NOT SEEN`, never "fake". |
+| 7 | **Accessibility** | Any user-facing screen | Alt text, contrast ratio (compute it from the CSS colors), keyboard use, form labels. |
+| 8 | **Dark patterns** | Checkout, sign-up, banners, pricing, timers | Pre-ticked extras, hard-to-find decline or cancel, fake urgency, fake discounts, hidden fees. |
 
-Add other risks **only if they matter for this project** (authentication and access control, payment security, accessibility, account deletion/data export, children's data, third-party SDK data transfer). No padding.
+Add other risks **only if they matter for this project** (authentication and access control, payment security, account deletion/data export, children's data, third-party SDK data transfer). No padding. Anything real that no numbered check covers goes under "Extra findings", never into a made-up ID.
 
 ## STEP 3: LAW AND SOURCES
 
@@ -83,7 +85,7 @@ Re-open every `file:line` and URL you cited and confirm it says what the row cla
 - Give a result for every check. If you could not access the evidence, mark `NOT SEEN` and still state your best judgment in one short phrase ("probably MISSING because ..."). Never leave a check without a call.
 - No filler like "may", "possibly", "it depends" in the result cells. Facts only; doubts go into the one-line evidence.
 - Keep the whole checklist scannable: no paragraphs inside table cells.
-- Linked checks must agree (A8 and G10 about minors, B3 and D3 about operator details, B10 and G9 about cross-border transfer). Never give the same problem two different results.
+- Linked checks must agree (A8 and G10 about minors, B3 and D3 about operator details, B10 and G9 about cross-border transfer, G8 and H1-H4 about accessibility, G11 with B3/D3 about operator details, A12 with G4/B8 about deletion, D10 with D4 about price). Never give the same problem two different results.
 - A claim that the policy matches the code needs a named check (B11) with the mismatches listed, not a general statement.
 
 ## LIMITS

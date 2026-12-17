@@ -9,7 +9,7 @@ A growing kit of practical, open-source skills for AI coding agents. Each skill 
 **Four free skills: three questions every builder faces, and one conductor.**
 
 - **Is this idea or project worth my time?** `project-audit` audits an idea, a project in progress, or a finished product with 10 skeptical WHY questions, then gives one decisive verdict. No flattery: it checks evidence, market demand, risks, and the next concrete step.
-- **Is my website safe to launch?** `legal-check` runs a numbered 60-check list on a site or web product (consent, privacy policy, cookies, terms and seller details, licenses, reviews), marks every check HAS or MISSING with evidence, and gives one verdict plus the first 3 fixes.
+- **Is my website safe to launch?** `legal-check` runs a numbered 75-check list on a site or web product (consent, privacy policy, cookies, terms and seller details, licenses, reviews), marks every check HAS or MISSING with evidence, and gives one verdict plus the first 3 fixes.
 - **Is my code clean and ready to deploy?** `repo-doctor` scans a JS/TS project with 50 numbered checks (env and config, MongoDB/Mongoose, dead code, dependencies, frontend-backend contract, leftovers), shows `file:line` evidence, and gives one verdict plus the first 3 fixes.
 
 - **Who runs them for me?** `startkit` is the conductor. Type `/startkit` once at the start of a project: it writes a short project map and a session log, then calls the other skills one at a time, only when your request really needs them.
@@ -37,7 +37,7 @@ Keywords: AI project workflow, Claude Code orchestrator, project map, token savi
     <tr>
       <td><a href="plugins/legal-check"><b>legal-check</b></a></td>
       <td><code>/legal-check</code></td>
-      <td>Evidence-based legal and trust checklist for a website or web product: consent, privacy policy, cookies, terms and seller details, licenses, reviews. 60 numbered checks, each marked HAS / MISSING / PARTIAL / N/A, then one verdict: READY, READY WITH FIXES, or NOT READY. Replies in your language. Technical audit, not legal advice.</td>
+      <td>Evidence-based legal and trust checklist for a website or web product: consent, privacy policy, cookies, terms and seller details, licenses, reviews. 75 numbered checks, each marked HAS / MISSING / PARTIAL / N/A, then one verdict: READY, READY WITH FIXES, or NOT READY. Replies in your language. Technical audit, not legal advice.</td>
     </tr>
     <tr>
       <td><a href="plugins/repo-doctor"><b>repo-doctor</b></a></td>
@@ -186,7 +186,7 @@ Examples: [idea, English](examples/sample-report-en.md), [idea, Russian](example
 
 1. Learns the project first: forms, routes, scripts, policies, styles. It states what it could and could not reach and never judges a site from one page.
 2. Picks what applies. A site with no forms and no trackers gets no consent-banner demand; skipped checks are listed as `N/A` with the reason.
-3. Runs a numbered master list of 60 checks (A1 to G10). Every check gets its own row and one result: `HAS`, `MISSING`, `PARTIAL`, `N/A` or `NOT SEEN`, with evidence (`file:line` or URL) and the exact fix.
+3. Runs a numbered master list of 75 checks (A1 to I5). Every check gets its own row and one result: `HAS`, `MISSING`, `PARTIAL`, `N/A` or `NOT SEEN`, with evidence (`file:line` or URL) and the exact fix.
 4. Compares documents to code: a policy that names services the code does not use, or omits ones it does, is reported.
 5. Delivers one verdict. It is read-only, never prints secrets, and is a technical audit, not legal advice.
 
@@ -194,8 +194,8 @@ Examples: [idea, English](examples/sample-report-en.md), [idea, Russian](example
 
 | Part | Contents |
 |---|---|
-| Full checklist | 60 rows in 7 groups: consent, privacy policy, cookies, terms and seller details, licenses, reviews and claims, other risks |
-| Tally | "60 checks: 16 HAS, 7 MISSING, 18 PARTIAL..." with every MISSING and PARTIAL ID listed |
+| Full checklist | 75 rows in 9 groups: consent, privacy policy, cookies, terms and seller details, licenses, reviews and claims, other risks, accessibility, dark patterns |
+| Tally | "75 checks: 16 HAS, 7 MISSING, 18 PARTIAL..." with every MISSING and PARTIAL ID listed |
 | Findings and fix plan | Problem, evidence, why it matters, fix, how to confirm, ordered now / next / later |
 | Final decision | `READY` / `READY WITH FIXES` / `NOT READY`, the first 3 fixes, a YES/NO on launching |
 
@@ -264,7 +264,7 @@ claude-kit/
 │   │   ├── .claude-plugin/plugin.json
 │   │   └── skills/legal-check/
 │   │       ├── SKILL.md              # Core instructions
-│   │       └── references/checks.md  # The 60-check master list
+│   │       └── references/checks.md  # The 75-check master list
 │   ├── repo-doctor/
 │   │   ├── .claude-plugin/plugin.json
 │   │   └── skills/repo-doctor/

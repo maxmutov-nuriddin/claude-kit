@@ -15,7 +15,7 @@
     {
       "name": "legal-check",
       "source": "./plugins/legal-check",
-      "description": "Numbered 60-check legal and trust audit of a website: consent, privacy, cookies, terms, licenses, reviews. HAS/MISSING per check, one verdict. Reports in your language."
+      "description": "Numbered 75-check legal and trust audit of a website: consent, privacy, cookies, terms, licenses, reviews, accessibility, dark patterns. HAS/MISSING per check, one verdict. Reports in your language."
     },
     {
       "name": "repo-doctor",
